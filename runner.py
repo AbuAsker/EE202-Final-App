@@ -5,7 +5,7 @@ meta_path = sys.argv[1]
 job = json.loads(sys.stdin.buffer.read().decode("utf-8"))
 code, mode = job["code"], job["mode"]
 inputs = (job.get("stdin") or "").split("\n") if job.get("stdin") else []
-NAME, LIMIT = "<كودك>", 60_000
+NAME, LIMIT = "<your code>", 60_000
 meta = {}
 real_out = sys.stdout
 
@@ -37,7 +37,7 @@ def fake_input(prompt=""):
     print(prompt, end="")
     if not inputs:
         meta["need_input"] = True
-        raise EOFError("الكود يطلب إدخال أكثر من اللي كتبته")
+        raise EOFError("EOF when reading a line")
     value = inputs.pop(0)
     print(value)
     return value

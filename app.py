@@ -86,11 +86,11 @@ class Handler(http.server.BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path == "/" and self.allowed(need_token=False):
             self.reply(read("index.html").replace("@@TOKEN@@", TOKEN), "text/html")
-        elif self.path == "/content" and self.allowed():
-            self.reply(read("content.json"))
+        elif self.path in ("/content", "/content.en") and self.allowed():
+            self.reply(read(self.path[1:] + ".json"))
         elif self.path == "/progress" and self.allowed():
             self.reply(read("progress.json") if os.path.exists(PROGRESS) else "{}")
-        elif self.path not in ("/", "/content", "/progress"):
+        elif self.path not in ("/", "/content", "/content.en", "/progress"):
             self.reply("{}", status=404)
 
     def do_POST(self):

@@ -9,9 +9,10 @@
 :root{--bg:#f2f5f3;--surface:#fff;--sunk:#e9eeeb;--ink:#13211a;--muted:#55675d;--line:#d5dfd9;--accent:#0b6b3a;--accent-ink:#fff;--soft:#e0f0e6;
 --warn:#8a5200;--warn-bg:#fdf0d9;--bad:#a8231b;--bad-bg:#fbe8e6;--info:#1c5d8c;--info-bg:#e5f0f8;
 --code:#0f1c17;--code2:#172821;--code-ink:#e3eee8;--code-line:#2a4036;--code-muted:#8aa396;
---ar:"Dubai","Segoe UI",Tahoma,sans-serif;--mono:"Cascadia Mono","Cascadia Code",Consolas,"Dubai",monospace;color-scheme:light}
+--dir:rtl;--ar:"Dubai","Segoe UI",Tahoma,sans-serif;--mono:"Cascadia Mono","Cascadia Code",Consolas,"Dubai",monospace;color-scheme:light}
 :root[data-theme=dark]{--bg:#0d1411;--surface:#151f1a;--sunk:#1c2923;--ink:#e5eee9;--muted:#9db0a5;--line:#2a3932;--accent:#4cc283;--accent-ink:#06210f;--soft:#17352a;
 --warn:#f0b964;--warn-bg:#33270f;--bad:#ff9d94;--bad-bg:#3b1a18;--info:#8cc4ee;--info-bg:#142a3a;--code:#0a120f;--code2:#13201b;color-scheme:dark}
+:root[lang=en]{--dir:ltr}
 *{box-sizing:border-box}
 code,pre,textarea{font-variant-ligatures:none}
 html{scroll-padding-top:20px}
@@ -24,7 +25,7 @@ code{font-family:var(--mono);font-size:.84em;background:var(--sunk);padding:.12e
 aside{background:var(--surface);border-inline-end:1px solid var(--line);position:sticky;top:0;height:100vh;overflow-y:auto;padding:22px 14px}
 .brand{display:flex;justify-content:space-between;align-items:center;padding:0 10px 18px}
 .brand b{font-size:21px}.brand b span{color:var(--accent);direction:ltr;unicode-bidi:isolate}
-.theme{color:var(--muted);font-size:14px;padding:4px 10px;border:1px solid var(--line);border-radius:8px}
+.sw{display:flex;gap:6px}.theme{color:var(--muted);font-size:14px;padding:4px 10px;border:1px solid var(--line);border-radius:8px}
 .nav{display:block;width:100%;text-align:start;padding:9px 12px;border-radius:9px;line-height:1.45}
 .nav:hover{background:var(--sunk)}.nav.on{background:var(--soft);color:var(--accent);font-weight:700}
 .nav small{display:block;color:var(--muted);font-weight:400;font-size:13px}
@@ -49,6 +50,7 @@ tr:last-child td{border-bottom:0}th{background:var(--sunk);font-size:15px}
 .note::before{display:block;font-weight:700;font-size:14px}
 .trap{background:var(--warn-bg)}.trap::before{content:"انتبه";color:var(--warn)}
 .tip{background:var(--info-bg)}.tip::before{content:"تريك";color:var(--info)}
+[lang=en] .trap::before{content:"Watch out"}[lang=en] .tip::before{content:"Tip"}
 .note code{background:color-mix(in srgb,var(--ink) 9%,transparent)}
 .ed{background:var(--code);color:var(--code-ink);border-radius:13px;margin:0 0 24px;overflow:hidden;direction:ltr;border:1px solid var(--code-line);color-scheme:dark}
 .yes{color:var(--accent)}.no{color:var(--bad)}h2 code{font-size:.8em}
@@ -61,24 +63,24 @@ tr:last-child td{border-bottom:0}th{background:var(--sunk);font-size:15px}
 .lay textarea{position:absolute;inset:0;width:100%;height:100%;resize:none;overflow:hidden;background:transparent;color:transparent;caret-color:#fff;outline:0}
 .lay textarea::selection{background:#3d7d5f88}
 .k{color:#ff9e80}.s{color:#b9e08a}.c{color:#8aa89a}.n{color:#f3cf6d}.b{color:#7fd1e8}.f{color:#9fc2ff}.m{color:#d6a8f0}
-.tools{display:flex;gap:8px;padding:9px 12px;background:var(--code2);direction:rtl;align-items:center;flex-wrap:wrap}
+.tools{display:flex;gap:8px;padding:9px 12px;background:var(--code2);direction:var(--dir);align-items:center;flex-wrap:wrap}
 .tools button{padding:4px 14px;border-radius:7px;color:var(--code-ink);border:1px solid var(--code-line);font-size:15px}
 .tools button:hover{background:#ffffff14}.tools .go{background:#2fa568;color:#04170c;border-color:#2fa568;font-weight:700}.tools .go:hover{background:#43bd7d}
 .tools kbd{font:12px var(--mono);color:var(--code-muted);direction:ltr}
 .tools button:focus-visible,.ed textarea:focus-visible{outline-color:#6fe0a5}
-.in{padding:10px 14px;background:var(--code2);border-top:1px solid var(--code-line);direction:rtl}
+.in{padding:10px 14px;background:var(--code2);border-top:1px solid var(--code-line);direction:var(--dir)}
 .in label{font-size:14px;color:var(--code-muted);display:block}
 .in textarea{width:100%;font:14px/1.6 var(--mono);direction:ltr;background:var(--code);color:var(--code-ink);border:1px solid var(--code-line);border-radius:7px;padding:7px 10px;resize:vertical}
 .out{border-top:1px solid var(--code-line);padding:12px 18px;max-height:420px;overflow:auto}
-.out .h{font:700 13px var(--ar);color:var(--code-muted);direction:rtl;text-align:right}
+.out .h{font:700 13px var(--ar);color:var(--code-muted);direction:var(--dir);text-align:start}
 .out pre{margin:0;font:14px/1.7 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}.out pre span{display:block;unicode-bidi:plaintext;text-align:left;min-height:1.7em}
-.err{direction:rtl;background:#3b1a18;color:#ffc9c3;border-radius:9px;padding:9px 14px;margin-top:8px;font-size:16px}
+.err{direction:var(--dir);background:#3b1a18;color:#ffc9c3;border-radius:9px;padding:9px 14px;margin-top:8px;font-size:16px}
 .err b{direction:ltr;unicode-bidi:isolate;font:600 14px var(--mono);display:block;text-align:left}
 .t{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;padding:6px 0;border-bottom:1px solid var(--code-line);font:13.5px/1.6 var(--mono)}
 .t:last-of-type{border:0}.t pre{font-size:13.5px}.t .y{color:#7fe0a8}.t .x{color:#ff9d94}.t small{color:var(--code-muted);font-family:var(--ar);font-size:14px}
-.win{direction:rtl;color:#7fe0a8;font-weight:700;margin-top:6px}.meh{direction:rtl;color:#f3cf6d;margin-top:6px}
+.win{direction:var(--dir);color:#7fe0a8;font-weight:700;margin-top:6px}.meh{direction:var(--dir);color:#f3cf6d;margin-top:6px}
 .tr{border-top:1px solid var(--code-line)}
-.tr .ctl{display:flex;gap:8px;align-items:center;padding:10px 14px;direction:rtl;background:var(--code2);flex-wrap:wrap}
+.tr .ctl{display:flex;gap:8px;align-items:center;padding:10px 14px;direction:var(--dir);background:var(--code2);flex-wrap:wrap}
 .tr .ctl button{padding:3px 14px;border:1px solid var(--code-line);border-radius:7px}.tr .ctl button:hover{background:#ffffff14}
 .tr input{flex:1;min-width:120px;accent-color:#2fa568}
 .tr .grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
@@ -96,9 +98,9 @@ tr:last-child td{border-bottom:0}th{background:var(--sunk);font-size:15px}
 button.op:hover:not(:disabled){border-color:var(--accent);background:var(--soft)}.op:disabled{cursor:default}
 .op.pick{border-color:var(--accent);background:var(--soft)}.op.good{border-color:var(--accent);background:var(--soft)}.op.wrong{border-color:var(--bad);background:var(--bad-bg)}
 .op em{margin-left:auto;font:700 14px var(--ar);white-space:nowrap}.good em{color:var(--accent)}.wrong em{color:var(--bad)}
-.why{direction:rtl;text-align:right;background:var(--sunk);border-radius:10px;padding:11px 17px;margin-top:12px}
+.why{direction:var(--dir);text-align:start;background:var(--sunk);border-radius:10px;padding:11px 17px;margin-top:12px}
 .why code{background:var(--surface)}
-.q .rowx{direction:rtl;margin-top:12px}.q .ed{margin:14px 0 0}
+.q .rowx{direction:var(--dir);margin-top:12px}.q .ed{margin:14px 0 0}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 24px}
 .chs{display:grid;gap:12px;margin:24px 0}.chs .card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;text-align:start;width:100%;align-items:center}
 .chs .card:hover{border-color:var(--accent)}.chs h2{font-size:20px}.chs .card p{margin:0;color:var(--muted);font-size:15px}.chs .bar{grid-column:1/-1}
@@ -118,7 +120,9 @@ details{margin:0 0 20px}summary{cursor:pointer;color:var(--accent);font-weight:7
 <div class="app"><aside id="side" aria-label="القائمة"></aside><main><div class="wrap" id="view"></div></main></div>
 <script>
 const TOKEN="@@TOKEN@@", $=s=>document.querySelector(s);
-let D, P, saveTimer, clock;
+let ALL, D, P, saveTimer, clock;
+const tr=(ar,en)=>document.documentElement.lang==="en"?en:ar;
+function setLang(l){P.lang=l;document.documentElement.lang=l;document.documentElement.dir=l==="en"?"ltr":"rtl";document.title=tr("EE202 الفاينال","EE202 Final");$("#side").setAttribute("aria-label",tr("القائمة","Menu"));D=ALL[l];}
 
 /* ---------- helpers ---------- */
 function el(tag, props={}, ...kids){
@@ -141,7 +145,7 @@ async function api(path,body,extra={}){
 function toast(msg){$(".toast")?.remove();const t=el("div",{className:"toast",role:"alert"},msg);document.body.append(t);setTimeout(()=>t.remove(),7000);}
 function flush(keepalive){
   if(!saveTimer) return; clearTimeout(saveTimer); saveTimer=0;
-  api("/progress",P,{keepalive}).catch(()=>toast("ما انحفظ تقدمك. اقفل البرنامج وافتحه من جديد."));
+  api("/progress",P,{keepalive}).catch(()=>toast(tr("ما انحفظ تقدمك. اقفل البرنامج وافتحه من جديد.","Your progress was not saved. Close the app and open it again.")));
 }
 function save(){clearTimeout(saveTimer);saveTimer=setTimeout(flush,400);}
 addEventListener("pagehide",()=>flush(true));
@@ -176,13 +180,28 @@ ValueError:"النوع صح بس القيمة ما تنفع، مثل int(\"abc\"
 IndentationError:"المسافات غلط. كل بلوك بعد : لازم يدخل 4 مسافات.",TabError:"خلطت Tab مع مسافات.",ZeroDivisionError:"قسمة على صفر.",FileNotFoundError:"الملف مو موجود. اكتبه أول بـ \"w\" أو تأكد من اسمه.",
 UnboundLocalError:"المتغير صار محلي لأنك أسندت له داخل الدالة. استخدم global أو مرره كـ parameter.",KeyError:"المفتاح مو موجود في الـ dict.",EOFError:"ما بقى شي ينقرأ. في pickle امسكها بـ except، وفي input زد المدخلات.",
 UnsupportedOperation:"الملف مفتوح بـ mode ما يسمح بهذي العملية.",RecursionError:"الدالة تستدعي نفسها بلا توقف."};
+const HINT_EN={NameError:"This name is not defined. Check the spelling, or you may have forgotten self. before it.",
+TypeError:"Wrong type or wrong number of arguments. Check self in the definition, and whether text needs converting to a number.",
+AttributeError:"The object has no such name. It may be private, super().__init__() may be missing, or it is a typo.",
+IndexError:"The index is outside the list. The last index is len - 1.",
+ValueError:"The type is right but the value does not work, such as int(\"abc\") or removing something that is not there.",
+SyntaxError:"A writing error. Check colons, parentheses and quotes on this line or the one before it.",
+IndentationError:"Wrong spacing. Every block after a : must be indented by 4 spaces.",
+TabError:"Tabs and spaces are mixed.",
+ZeroDivisionError:"Division by zero.",
+FileNotFoundError:"The file does not exist. Write it first with \"w\", or check its name.",
+UnboundLocalError:"The variable became local because the function assigns to it. Use global or pass it as a parameter.",
+KeyError:"The key is not in the dict.",
+EOFError:"Nothing is left to read. For pickle, catch it with except. For input, add more input lines.",
+UnsupportedOperation:"The file is open in a mode that does not allow this operation.",
+RecursionError:"The function keeps calling itself without stopping."};
 const lines=t=>{const p=el("pre");for(const l of t.replace(/\n$/,"").split("\n")) p.append(el("span",{},l));return p;};
 
 function editor({id,code,stdin="",ex}){
   const start=P.drafts[id]??code, box=el("div",{className:"ed"}), gut=el("div",{className:"gut","aria-hidden":"true"}), pre=el("pre",{"aria-hidden":"true"});
-  const ta=el("textarea",{value:start,spellcheck:false,wrap:"off","aria-label":"محرر كود بايثون",autocapitalize:"off"});
-  const out=el("div",{"aria-live":"polite"}), inWrap=el("div",{className:"in",hidden:true}), inp=el("textarea",{rows:3,value:P.stdin[id]??stdin,"aria-label":"المدخلات"});
-  inWrap.append(el("label",{},"المدخلات: كل input() ياخذ سطر بالترتيب"),inp);
+  const ta=el("textarea",{value:start,spellcheck:false,wrap:"off","aria-label":tr("محرر كود بايثون","Python code editor"),autocapitalize:"off"});
+  const out=el("div",{"aria-live":"polite"}), inWrap=el("div",{className:"in",hidden:true}), inp=el("textarea",{rows:3,value:P.stdin[id]??stdin,"aria-label":tr("المدخلات","Input")});
+  inWrap.append(el("label",{},tr("المدخلات: كل input() ياخذ سطر بالترتيب","Input: each input() takes one line, in order")),inp);
   let busy=false, leave=false, errLine=0;
   const nums=()=>{const n=ta.value.split("\n").length;gut.innerHTML=Array.from({length:n},(_,i)=>i+1===errLine?`<span class="e">${i+1}</span>`:i+1).join("\n");};
   const draw=()=>{pre.innerHTML=paint(ta.value)+"\n";nums();inWrap.hidden=!/\binput\s*\(/.test(ta.value);};
@@ -211,26 +230,26 @@ function editor({id,code,stdin="",ex}){
     if(e.key!=="Tab") leave=false;
   });
   async function exec(mode){
-    if(busy) return; busy=true; errLine=0; out.replaceChildren(el("div",{className:"out"},el("div",{className:"h"},"يشتغل...")));
+    if(busy) return; busy=true; errLine=0; out.replaceChildren(el("div",{className:"out"},el("div",{className:"h"},tr("يشتغل...","Running..."))));
     try{
       const r=await api("/run",{code:ta.value,mode,ex,stdin:inWrap.hidden?"":inp.value});
       if(r.error?.line) errLine=r.error.line;
       out.replaceChildren(mode==="trace"&&r.steps?.length?tracer(ta.value,r):result(r,mode,ex));
       if(mode==="test"&&r.tests?.length&&r.tests.every(t=>t.ok)&&!P.done[ex]){P.done[ex]=1;save();side();}
-    }catch{out.replaceChildren(el("div",{className:"out"},el("div",{className:"err"},"انقطع الاتصال بالبرنامج. اقفل النافذة وافتح EE202 من جديد، وكودك محفوظ.")));}
+    }catch{out.replaceChildren(el("div",{className:"out"},el("div",{className:"err"},tr("انقطع الاتصال بالبرنامج. اقفل النافذة وافتح EE202 من جديد، وكودك محفوظ.","Lost the connection to the app. Close this window and open EE202 again. Your code is saved."))));}
     busy=false; nums();
   }
-  const reset=btn("رجّع الأصل",()=>{if(ta.value===code) return;ta.focus();ta.select();type(code);out.replaceChildren();},"");
+  const reset=btn(tr("رجّع الأصل","Reset"),()=>{if(ta.value===code) return;ta.focus();ta.select();type(code);out.replaceChildren();},"");
   box.append(el("div",{className:"pad"},gut,el("div",{className:"lay"},pre,ta)),inWrap,
-    el("div",{className:"tools"},ex?btn("صحّح الحل",()=>exec("test"),"go"):btn("تشغيل",()=>exec("run"),"go"),ex&&btn("تشغيل عادي",()=>exec("run"),""),btn("خطوة بخطوة",()=>exec("trace"),""),el("span",{className:"sp"}),reset,el("kbd",{},"Ctrl+Enter")),out);
+    el("div",{className:"tools"},ex?btn(tr("صحّح الحل","Check my solution"),()=>exec("test"),"go"):btn(tr("تشغيل","Run"),()=>exec("run"),"go"),ex&&btn(tr("تشغيل عادي","Just run"),()=>exec("run"),""),btn(tr("خطوة بخطوة","Step by step"),()=>exec("trace"),""),el("span",{className:"sp"}),reset,el("kbd",{},"Ctrl+Enter")),out);
   draw(); box.setCode=t=>{ta.focus();ta.select();type(t);};
   return box;
 }
 function errorBox(r){
   const e=r.error,b=[];
-  if(r.timeout) b.push(el("div",{className:"err"},"وقفته بعد 8 ثواني. غالباً لوب لا نهائي: تأكد إن الشرط بيصير False في يوم."));
-  if(r.toolong) b.push(el("div",{className:"err"},"الطباعة ما توقف، فوقفته. غالباً لوب لا نهائي."));
-  if(e) b.push(el("div",{className:"err"},el("b",{},`${e.type}: ${e.msg}`),(e.line?`السطر ${e.line}. `:"")+(r.need_input?"الكود يطلب input أكثر من السطور اللي كتبتها في المدخلات.":HINT[e.type]||"")));
+  if(r.timeout) b.push(el("div",{className:"err"},tr("وقفته بعد 8 ثواني. غالباً لوب لا نهائي: تأكد إن الشرط بيصير False في يوم.","Stopped after 8 seconds. It is probably an infinite loop: make sure the condition becomes False at some point.")));
+  if(r.toolong) b.push(el("div",{className:"err"},tr("الطباعة ما توقف، فوقفته. غالباً لوب لا نهائي.","Stopped because the printing never ends. It is probably an infinite loop.")));
+  if(e) b.push(el("div",{className:"err"},el("b",{},`${e.type}: ${e.msg}`),(e.line?tr(`السطر ${e.line}. `,`Line ${e.line}. `):"")+(r.need_input?tr("الكود يطلب input أكثر من السطور اللي كتبتها في المدخلات.","The code asks for more input than the lines you wrote in the Input box."):(tr(HINT,HINT_EN)[e.type]||""))));
   return b;
 }
 function result(r,mode){
@@ -238,40 +257,40 @@ function result(r,mode){
   if(mode==="test"&&r.tests){
     for(const t of r.tests){
       const c=el("div",{},lines(t.src));
-      if(!t.ok) c.append(el("small",{},"المتوقع:"),lines(t.want),el("small",{},"كودك أعطى:"),lines(t.got));
+      if(!t.ok) c.append(el("small",{},tr("المتوقع:","Expected:")),lines(t.want),el("small",{},tr("كودك أعطى:","Your code gave:")),lines(t.got));
       o.append(el("div",{className:"t"},el("span",{className:t.ok?"y":"x"},t.ok?"✓":"✗"),c));
     }
     const n=r.tests.filter(t=>t.ok).length;
-    o.append(n===r.tests.length?el("div",{className:"win"},`كل الحالات صحيحة (${n} من ${n}). ممتاز!`):el("div",{className:"meh"},`${n} من ${r.tests.length} صحيحة. شف أول ✗ وابدأ منها.`));
-  }else if(r.out) o.append(el("div",{className:"h"},"الناتج"),lines(r.out));
-  else if(!r.error&&!r.timeout) o.append(el("div",{className:"h"},mode==="test"?"":"اشتغل بدون ما يطبع شي."));
+    o.append(n===r.tests.length?el("div",{className:"win"},tr(`كل الحالات صحيحة (${n} من ${n}). ممتاز!`,`All cases pass (${n} of ${n}). Excellent!`)):el("div",{className:"meh"},tr(`${n} من ${r.tests.length} صحيحة. شف أول ✗ وابدأ منها.`,`${n} of ${r.tests.length} pass. Start with the first ✗.`)));
+  }else if(r.out) o.append(el("div",{className:"h"},tr("الناتج","Output")),lines(r.out));
+  else if(!r.error&&!r.timeout) o.append(el("div",{className:"h"},mode==="test"?"":tr("اشتغل بدون ما يطبع شي.","It ran without printing anything.")));
   o.append(...errorBox(r));
-  if(mode!=="test") for(const f of r.files||[]) o.append(el("div",{className:"h",style:"margin-top:10px"},`انكتب ملف `,el("bdi",{},f.name),` (${f.size} بايت)`),f.text!=null?lines(f.text||"(فاضي)"):el("div",{className:"h"},"ملف binary، ما ينقرأ كنص."));
+  if(mode!=="test") for(const f of r.files||[]) o.append(el("div",{className:"h",style:"margin-top:10px"},tr(`انكتب ملف `,`File written: `),el("bdi",{},f.name),tr(` (${f.size} بايت)`,` (${f.size} bytes)`)),f.text!=null?lines(f.text||tr("(فاضي)","(empty)")):el("div",{className:"h"},tr("ملف binary، ما ينقرأ كنص.","A binary file, not readable as text.")));
   return o;
 }
 
 /* ---------- step by step ---------- */
 const REF=["#7fd1e8","#f3a6c8","#f3cf6d","#b9e08a","#c9a8ff","#ffae80"];
 function tracer(code,r){
-  const S=r.steps, src=el("div",{className:"src"}), st=el("div",{className:"st"}), lab=el("span"), rng=el("input",{type:"range",min:0,max:S.length-1,value:0,dir:"ltr","aria-label":"الخطوة"});
+  const S=r.steps, src=el("div",{className:"src"}), st=el("div",{className:"st"}), lab=el("span"), rng=el("input",{type:"range",min:0,max:S.length-1,value:0,dir:"ltr","aria-label":tr("الخطوة","Step")});
   const rows=code.split("\n").map((l,i)=>el("div",{html:`<span class="c">${String(i+1).padStart(2)}  </span>`+paint(l)})); src.append(...rows);
   let i=0;
   const at=n=>{
     i=Math.max(0,Math.min(S.length-1,n)); rng.value=i; const s=S[i],prev=S[i-1];
     rows.forEach((x,k)=>x.classList.toggle("now",k+1===s.line));
     const y=rows[s.line-1]; if(y) src.scrollTop=y.offsetTop-src.offsetTop-150;
-    lab.textContent=`${i+1} من ${S.length}`;
+    lab.textContent=tr(`${i+1} من ${S.length}`,`${i+1} of ${S.length}`);
     const count={}; s.stack.forEach(f=>f.vars.forEach(v=>v[2]&&(count[v[2]]=(count[v[2]]||0)+1)));
-    st.replaceChildren(el("div",{className:"h",style:"direction:rtl;font:15px var(--ar);margin-bottom:8px"},s.event==="return"?(s.stack.length>1?"الدالة ترجع: ":"انتهى الكود"):s.event==="exception"?"صار خطأ: ":`بينفذ السطر ${s.line}`,s.value&&(s.stack.length>1||s.event==="exception")?el("code",{dir:"ltr",style:"background:none"},s.value):""),
-      ...s.stack.map((f,d)=>el("div",{className:"fr"},el("h4",{},f.name==="<module>"?"المتغيرات العامة":f.name+"()"),...f.vars.map(v=>{
+    st.replaceChildren(el("div",{className:"h",style:"direction:var(--dir);font:15px var(--ar);margin-bottom:8px"},s.event==="return"?(s.stack.length>1?tr("الدالة ترجع: ","The function returns: "):tr("انتهى الكود","The code has finished")):s.event==="exception"?tr("صار خطأ: ","An error happened: "):tr(`بينفذ السطر ${s.line}`,`About to run line ${s.line}`),s.value&&(s.stack.length>1||s.event==="exception")?el("code",{dir:"ltr",style:"background:none"},s.value):""),
+      ...s.stack.map((f,d)=>el("div",{className:"fr"},el("h4",{},f.name==="<module>"?tr("المتغيرات العامة","Global variables"):f.name+"()"),...f.vars.map(v=>{
         const old=prev?.stack[d]?.name===f.name?prev.stack[d].vars.find(o=>o[0]===v[0]):null, sp=el("span",{},v[1]);
-        if(count[v[2]]>1){sp.className="ref";sp.style.setProperty("--r",REF[v[2]%REF.length]);sp.title="نفس الـ object";}
+        if(count[v[2]]>1){sp.className="ref";sp.style.setProperty("--r",REF[v[2]%REF.length]);sp.title=tr("نفس الـ object","The same object");}
         return el("div",{className:i&&(!old||old[1]!==v[1])?"ch":""},el("span",{},v[0]),sp);}))),
-      s.out?el("div",{className:"fr"},el("h4",{},"المطبوع لين الحين"),el("div",{style:"display:block"},lines(s.out))):"");
+      s.out?el("div",{className:"fr"},el("h4",{},tr("المطبوع لين الحين","Printed so far")),el("div",{style:"display:block"},lines(s.out))):"");
   };
   rng.addEventListener("input",()=>at(+rng.value));
-  const box=el("div",{className:"tr"},el("div",{className:"ctl"},btn("السابق",()=>at(i-1),""),btn("التالي",()=>at(i+1),""),rng,lab),el("div",{className:"grid"},src,st));
-  if(r.error||r.cut) box.append(el("div",{className:"out"},r.cut?el("div",{className:"meh"},"عرضت أول 400 خطوة فقط."):"",...errorBox(r)));
+  const box=el("div",{className:"tr"},el("div",{className:"ctl"},btn(tr("السابق","Back"),()=>at(i-1),""),btn(tr("التالي","Next"),()=>at(i+1),""),rng,lab),el("div",{className:"grid"},src,st));
+  if(r.error||r.cut) box.append(el("div",{className:"out"},r.cut?el("div",{className:"meh"},tr("عرضت أول 400 خطوة فقط.","Showing only the first 400 steps.")):"",...errorBox(r)));
   at(0); return box;
 }
 
@@ -290,13 +309,13 @@ function question(q,n,{store=P.ans,reveal=true,after}={}){
         if(!reveal){pick.length?store[q.id]=[...pick]:delete store[q.id];save();after?.();}
         else if(!multi){store[q.id]=pick;save();side();after?.();}
         render(); box.querySelectorAll(".op")[i].focus();
-      }}},el("i",{},"ABCDEF"[i]),el("span",{html:o.h}),done&&o.ok?el("em",{},on?"صح":"الصحيح"):done&&on?el("em",{},"جوابك"):""));
+      }}},el("i",{},"ABCDEF"[i]),el("span",{html:o.h}),done&&o.ok?el("em",{},on?tr("صح","Right"):tr("الصحيح","Correct answer")):done&&on?el("em",{},tr("جوابك","Your answer")):""));
     });
     if(done){
       box.append(el("div",{className:"why",html:q.why}));
-      const row=el("div",{className:"rowx"},q.code&&btn("جرّب الكود",e=>{e.target.remove();box.append(editor({id:"q-"+q.id,code:q.code}));}),btn("حاول مرة ثانية",()=>{delete store[q.id];pick=[];save();side();render();after?.();}));
+      const row=el("div",{className:"rowx"},q.code&&btn(tr("جرّب الكود","Try the code"),e=>{e.target.remove();box.append(editor({id:"q-"+q.id,code:q.code}));}),btn(tr("حاول مرة ثانية","Try again"),()=>{delete store[q.id];pick=[];save();side();render();after?.();}));
       box.append(row);
-    }else if(reveal&&multi) box.append(el("div",{className:"rowx"},btn("تأكيد الجواب",()=>{if(!pick.length) return;store[q.id]=pick;save();side();render();after?.();},"btn main")));
+    }else if(reveal&&multi) box.append(el("div",{className:"rowx"},btn(tr("تأكيد الجواب","Confirm answer"),()=>{if(!pick.length) return;store[q.id]=pick;save();side();render();after?.();},"btn main")));
   };
   render(); return box;
 }
@@ -310,68 +329,68 @@ const bar=p=>el("div",{className:"bar",role:"img","aria-label":p+"%"},el("i",{st
 function side(){
   const h=location.hash.slice(2).split("/"), nav=(to,label,small,p)=>el("button",{className:"nav"+(h[0]===to.split("/")[0]&&(h[0]!=="ch"||h[1]===to.split("/")[1])?" on":""),type:"button",on:{click:()=>go("/"+to)}},label,small?el("small",{},small):"",p!=null?bar(p):"");
   const w=wrongs().length, ex=D.exercises.filter(e=>e.ch==="exam"), y=$("#side").scrollTop;
-  $("#side").replaceChildren(el("div",{className:"brand"},el("b",{},el("span",{},"EE202")," الفاينال"),btn(document.documentElement.dataset.theme==="dark"?"فاتح":"داكن",()=>{P.theme=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=P.theme;save();side();},"theme")),
-    nav("home","الرئيسية"),el("hr"),...D.chapters.map(c=>nav("ch/"+c.id,c.ar,c.en,stat(c).pct)),el("hr"),
-    nav("lab","الاختبار العملي",`${ex.filter(e=>P.done[e.id]).length} من ${ex.length} مهام`),nav("final","فاينال تجريبي","40 سؤال، 90 دقيقة"),nav("wrong","أغلاطي",w?`${w} سؤال يحتاج مراجعة`:"ما عندك أغلاط"),el("hr"),
-    nav("sheet","ورقة آخر ساعة"),nav("play","مساحة حرة"));
+  $("#side").replaceChildren(el("div",{className:"brand"},el("b",{},el("span",{},"EE202"),tr(" الفاينال"," Final")),el("span",{className:"sw"},btn(tr("English","عربي"),()=>{setLang(tr("en","ar"));save();render();},"theme"),btn(document.documentElement.dataset.theme==="dark"?tr("فاتح","Light"):tr("داكن","Dark"),()=>{P.theme=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=P.theme;save();side();},"theme"))),
+    nav("home",tr("الرئيسية","Home")),el("hr"),...D.chapters.map(c=>nav("ch/"+c.id,c.ar,tr(c.en,""),stat(c).pct)),el("hr"),
+    nav("lab",tr("الاختبار العملي","Practical exam"),`${ex.filter(e=>P.done[e.id]).length} ${tr("من","of")} ${ex.length} ${tr("مهام","tasks")}`),nav("final",tr(tr("فاينال تجريبي","Mock final"),"Mock final"),tr("40 سؤال، 90 دقيقة","40 questions, 90 minutes")),nav("wrong",tr("أغلاطي","My mistakes"),w?tr(`${w} سؤال يحتاج مراجعة`,`${w} to review`):tr("ما عندك أغلاط","None so far")),el("hr"),
+    nav("sheet",tr(tr("ورقة آخر ساعة","Last-hour sheet"),"Last-hour sheet")),nav("play",tr("مساحة حرة","Playground")));
   $("#side").scrollTop=y;
 }
 const V={};
 V.home=()=>{
-  const last=P.last, c=last&&D.chapters.find(c=>c.id===last.split("/")[1]);
-  return [el("h1",{style:"font-size:34px"},"جاهز للفاينال؟"),el("p",{className:"sub"},"اقرأ الدرس، شغّل المثال، حل الأسئلة، ثم اكتب الكود بنفسك. كل شي ينحفظ لحاله."),
-    el("div",{className:"rowx",style:"margin-top:18px"},btn(c?"كمّل من وين وقفت":"ابدأ بمراجعة الميد",()=>go(last||"/ch/mid"),"btn main"),c?el("span",{className:"sub"},c.ar):""),
-    el("div",{className:"chs"},...D.chapters.map(c=>{const s=stat(c);return el("button",{className:"card",type:"button",on:{click:()=>go("/ch/"+c.id)}},el("div",{},el("h2",{},c.ar," ",el("span",{className:"en"},c.en)),el("p",{},`${s.s}/${c.sections.length} درس، ${s.q}/${c.quiz.length} سؤال صحيح`+(s.ex?`، ${s.e}/${s.ex} تمرين`:""))),el("b",{},s.pct+"%"),bar(s.pct));}))];
+  const last=P.last, c=last&&D.chapters.find(c=>c.id===last.split("/")[2]);
+  return [el("h1",{style:"font-size:34px"},tr("جاهز للفاينال؟","Ready for the final?")),el("p",{className:"sub"},tr("اقرأ الدرس، شغّل المثال، حل الأسئلة، ثم اكتب الكود بنفسك. كل شي ينحفظ لحاله.","Read a lesson, run its example, answer the questions, then write the code yourself. Everything saves automatically.")),
+    el("div",{className:"rowx",style:"margin-top:18px"},btn(c?tr("كمّل من وين وقفت","Continue where you stopped"):tr("ابدأ بمراجعة الميد","Start with the midterm review"),()=>go(last||"/ch/mid"),"btn main"),c?el("span",{className:"sub"},c.ar):""),
+    el("div",{className:"chs"},...D.chapters.map(c=>{const s=stat(c);return el("button",{className:"card",type:"button",on:{click:()=>go("/ch/"+c.id)}},el("div",{},el("h2",{},c.ar," ",el("span",{className:"en"},tr(c.en,""))),el("p",{},tr(`${s.s}/${c.sections.length} درس، ${s.q}/${c.quiz.length} سؤال صحيح`,`${s.s}/${c.sections.length} lessons, ${s.q}/${c.quiz.length} questions right`)+(s.ex?tr(`، ${s.e}/${s.ex} تمرين`,`, ${s.e}/${s.ex} exercises`):""))),el("b",{},s.pct+"%"),bar(s.pct));}))];
 };
 V.ch=(id,tab="learn",arg)=>{
   const c=D.chapters.find(c=>c.id===id); if(!c) return V.home();
-  const ex=D.exercises.filter(e=>e.ch===id), T=[["learn","الشرح"],["quiz",`الأسئلة (${c.quiz.length})`]]; if(ex.length) T.push(["code",`تمارين الكود (${ex.length})`]);
-  const head=[el("h1",{},c.ar," ",el("span",{className:"en"},c.en)),el("div",{className:"tabs"},...T.map(([k,l])=>el("button",{type:"button",className:k===tab?"on":"","aria-current":k===tab?"page":null,on:{click:()=>go(`/ch/${id}/${k}`)}},l)))];
+  const ex=D.exercises.filter(e=>e.ch===id), T=[["learn",tr("الشرح","Lessons")],["quiz",tr(`الأسئلة (${c.quiz.length})`,`Questions (${c.quiz.length})`)]]; if(ex.length) T.push(["code",tr(`تمارين الكود (${ex.length})`,`Coding exercises (${ex.length})`)]);
+  const head=[el("h1",{},c.ar," ",el("span",{className:"en"},tr(c.en,""))),el("div",{className:"tabs"},...T.map(([k,l])=>el("button",{type:"button",className:k===tab?"on":"","aria-current":k===tab?"page":null,on:{click:()=>go(`/ch/${id}/${k}`)}},l)))];
   if(tab==="quiz") return [...head,...quizPage(c.quiz)];
   if(tab==="code") return [...head,...ex.map(exercise)];
   let i=arg?+arg-1:c.sections.findIndex(s=>!P.seen[s.id]); if(!(i>=0&&i<c.sections.length)) i=0;
   const s=c.sections[i], next=()=>{P.seen[s.id]=1;save();go(i+1<c.sections.length?`/ch/${id}/learn/${i+2}`:`/ch/${id}/quiz`);};
-  return [...head,el("details",{open:!arg},el("summary",{},`الدرس ${i+1} من ${c.sections.length}: كل الدروس`),el("div",{className:"toc"},...c.sections.map((x,k)=>el("button",{type:"button",className:(k===i?"on ":"")+(P.seen[x.id]?"seen":""),on:{click:()=>go(`/ch/${id}/learn/${k+1}`)}},el("i",{},P.seen[x.id]?"✓":k+1),el("span",{html:x.title}))))),
+  return [...head,el("details",{open:!arg},el("summary",{},tr(`الدرس ${i+1} من ${c.sections.length}: كل الدروس`,`Lesson ${i+1} of ${c.sections.length}: all lessons`)),el("div",{className:"toc"},...c.sections.map((x,k)=>el("button",{type:"button",className:(k===i?"on ":"")+(P.seen[x.id]?"seen":""),on:{click:()=>go(`/ch/${id}/learn/${k+1}`)}},el("i",{},P.seen[x.id]?"✓":k+1),el("span",{html:x.title}))))),
     el("h2",{style:"font-size:27px;margin:6px 0 16px",html:s.title}),...blocks(s.blocks,s.id),
-    el("div",{className:"rowx"},i?btn("السابق",()=>go(`/ch/${id}/learn/${i}`)):"",el("span",{className:"sp"}),btn(i+1<c.sections.length?"فهمت، التالي":"فهمت، للأسئلة",next,"btn main"))];
+    el("div",{className:"rowx"},i?btn(tr("السابق","Back"),()=>go(`/ch/${id}/learn/${i}`)):"",el("span",{className:"sp"}),btn(i+1<c.sections.length?tr("فهمت، التالي","Got it, next"):tr("فهمت، للأسئلة","Got it, to the questions"),next,"btn main"))];
 };
 const blocks=(bs,id)=>bs.map((b,k)=>b.html!=null?el("div",{className:"text",html:b.html}):editor({id:id+"-"+k,code:b.code,stdin:b.stdin}));
 function quizPage(qs){
-  const line=el("span"), up=()=>{const a=qs.filter(q=>P.ans[q.id]);line.textContent=a.length?`جاوبت ${a.length} من ${qs.length}، صحيح ${a.filter(q=>right(q,P.ans[q.id])).length}`:`${qs.length} سؤال. اختر الجواب ويطلع لك الشرح.`;};
+  const line=el("span"), up=()=>{const a=qs.filter(q=>P.ans[q.id]);line.textContent=a.length?tr(`جاوبت ${a.length} من ${qs.length}، صحيح ${a.filter(q=>right(q,P.ans[q.id])).length}`,`Answered ${a.length} of ${qs.length}, ${a.filter(q=>right(q,P.ans[q.id])).length} right`):tr(`${qs.length} سؤال. اختر الجواب ويطلع لك الشرح.`,`${qs.length} questions. Choose an answer to see the explanation.`);};
   const clear=f=>()=>{qs.filter(f).forEach(q=>delete P.ans[q.id]);save();render();}; up();
-  return [el("div",{className:"rowx stick"},line,el("span",{className:"sp"}),btn("أعد اللي غلطت فيه",clear(q=>P.ans[q.id]&&!right(q,P.ans[q.id]))),btn("أعد الكل",clear(()=>true))),...qs.map((q,i)=>question(q,i+1,{after:up}))];
+  return [el("div",{className:"rowx stick"},line,el("span",{className:"sp"}),btn(tr("أعد اللي غلطت فيه","Redo my mistakes"),clear(q=>P.ans[q.id]&&!right(q,P.ans[q.id]))),btn(tr("أعد الكل","Redo all"),clear(()=>true))),...qs.map((q,i)=>question(q,i+1,{after:up}))];
 }
 function exercise(e){
   const ed=editor({id:e.id,code:e.starter,ex:e.id});
-  return el("section",{style:"margin-bottom:44px",id:e.id},el("h2",{style:"font-size:23px;margin-bottom:10px"},e.title,P.done[e.id]?el("span",{style:"color:var(--accent);font-size:16px"},"  ✓ محلول"):""),el("div",{className:"text",html:e.task}),ed,
-    el("details",{},el("summary",{},"الحل النموذجي (حاول أول)"),el("div",{className:"q",style:"padding:0;border:0;background:none"},el("pre",{html:paint(e.solution)}))));
+  return el("section",{style:"margin-bottom:44px",id:e.id},el("h2",{style:"font-size:23px;margin-bottom:10px"},e.title,P.done[e.id]?el("span",{style:"color:var(--accent);font-size:16px"},tr("  ✓ محلول","  ✓ Solved")):""),el("div",{className:"text",html:e.task}),ed,
+    el("details",{},el("summary",{},tr("الحل النموذجي (حاول أول)","Model solution (try first)")),el("div",{className:"q",style:"padding:0;border:0;background:none"},el("pre",{html:paint(e.solution)}))));
 }
-V.lab=()=>[el("h1",{},"الاختبار العملي"),el("p",{className:"sub"},"نظام مكتبة كامل من 4 مهام ومهمة إضافية. حط مؤقت 60 دقيقة وحل بالترتيب."),
-  el("div",{className:"text",style:"margin:20px 0"},el("div",{className:"note tip",html:"<ul style='margin:0'><li>طابق شكل الطباعة حرفياً مع المثال.</li><li>في الابن: <code dir=ltr>super().__init__(...)</code> أول سطر، و<code dir=ltr>super().display_info()</code> أول سطر في الـ override.</li><li>بعد ما تخلي الحقل private، استخدم الـ getter في كل مكان ثاني.</li><li>الـ list الفاضية داخل <code dir=ltr>__init__</code>، مو تحت الـ class.</li></ul>"})),
+V.lab=()=>[el("h1",{},tr("الاختبار العملي","Practical exam")),el("p",{className:"sub"},tr("نظام مكتبة كامل من 4 مهام ومهمة إضافية. حط مؤقت 60 دقيقة وحل بالترتيب.","A complete library system in 4 tasks, plus a bonus task. Set a 60-minute timer and solve them in order.")),
+  el("div",{className:"text",style:"margin:20px 0"},el("div",{className:"note tip",html:tr("<ul style='margin:0'><li>طابق شكل الطباعة حرفياً مع المثال.</li><li>في الابن: <code dir=ltr>super().__init__(...)</code> أول سطر، و<code dir=ltr>super().display_info()</code> أول سطر في الـ override.</li><li>بعد ما تخلي الحقل private، استخدم الـ getter في كل مكان ثاني.</li><li>الـ list الفاضية داخل <code dir=ltr>__init__</code>، مو تحت الـ class.</li></ul>","<ul style='margin:0'><li>Match the sample output exactly.</li><li>In the child, <code dir=ltr>super().__init__(...)</code> is the first line, and <code dir=ltr>super().display_info()</code> is the first line of the override.</li><li>Once a field is private, use its getter everywhere else.</li><li>The empty list goes inside <code dir=ltr>__init__</code>, not under the class.</li></ul>")})),
   ...D.exercises.filter(e=>e.ch==="exam").map(exercise)];
 V.final=()=>{
   const X=P.exam, LEN=90*60;
   if(X.done){
     const n=D.final.filter(q=>right(q,X.ans[q.id])).length;
-    return [el("h1",{},"نتيجة الفاينال التجريبي"),el("p",{className:"big"},`${n} من ${D.final.length}`),el("p",{className:"sub"},n>=36?"ممتاز، راجع ورقة آخر ساعة ونم بدري.":n>=28?"قريب. راجع أغلاطك تحت، وارجع لدروسها.":"ارجع لدروس الشباتر اللي غلطت فيها، ثم أعد الاختبار."),
-      el("div",{className:"rowx",style:"margin:16px 0 26px"},btn("أعد الاختبار",()=>{P.exam={ans:{}};save();render();},"btn main")),
-      ...D.final.map((q,i)=>question(q,i+1,{store:{[q.id]:X.ans[q.id]||[]}})).map(b=>(b.querySelectorAll(".rowx .btn").forEach(x=>x.textContent==="حاول مرة ثانية"&&x.remove()),b))];
+    return [el("h1",{},tr("نتيجة الفاينال التجريبي","Mock final result")),el("p",{className:"big"},tr(`${n} من ${D.final.length}`,`${n} of ${D.final.length}`)),el("p",{className:"sub"},n>=36?tr("ممتاز، راجع ورقة آخر ساعة ونم بدري.","Excellent. Review the last-hour sheet and sleep early."):n>=28?tr("قريب. راجع أغلاطك تحت، وارجع لدروسها.","Close. Review your mistakes below and go back to their lessons."):tr("ارجع لدروس الشباتر اللي غلطت فيها، ثم أعد الاختبار.","Go back to the lessons for the chapters you missed, then retake the exam.")),
+      el("div",{className:"rowx",style:"margin:16px 0 26px"},btn(tr("أعد الاختبار","Retake the exam"),()=>{P.exam={ans:{}};save();render();},"btn main")),
+      ...D.final.map((q,i)=>question(q,i+1,{store:{[q.id]:X.ans[q.id]||[]}})).map(b=>(b.querySelectorAll(".rowx .btn").forEach(x=>x.textContent===tr("حاول مرة ثانية","Try again")&&x.remove()),b))];
   }
-  if(!X.start) return [el("h1",{},"فاينال تجريبي"),el("div",{className:"card text",style:"margin-top:20px"},el("ul",{html:"<li>40 سؤال من كل المنهج، ومدته 90 دقيقة.</li><li>ما يطلع لك الجواب إلا بعد التسليم.</li><li>تتبع بالورقة والقلم، لا تشغّل الكود.</li><li>لو قفلت البرنامج، إجاباتك تبقى والوقت يكمل.</li>"}),btn("ابدأ الاختبار",()=>{X.start=Date.now();save();render();},"btn main"))];
-  const t=el("span",{className:"clock",role:"timer"}), n=el("span"), up=()=>n.textContent=`جاوبت ${D.final.filter(q=>X.ans[q.id]).length} من ${D.final.length}`;
+  if(!X.start) return [el("h1",{},tr("فاينال تجريبي","Mock final")),el("div",{className:"card text",style:"margin-top:20px"},el("ul",{html:tr("<li>40 سؤال من كل المنهج، ومدته 90 دقيقة.</li><li>ما يطلع لك الجواب إلا بعد التسليم.</li><li>تتبع بالورقة والقلم، لا تشغّل الكود.</li><li>لو قفلت البرنامج، إجاباتك تبقى والوقت يكمل.</li>","<li>40 questions from the whole course, in 90 minutes.</li><li>Answers appear only after you submit.</li><li>Trace with pen and paper. Do not run the code.</li><li>If you close the app, your answers stay and the clock keeps running.</li>")}),btn(tr("ابدأ الاختبار","Start the exam"),()=>{X.start=Date.now();save();render();},"btn main"))];
+  const t=el("span",{className:"clock",role:"timer"}), n=el("span"), up=()=>n.textContent=tr(`جاوبت ${D.final.filter(q=>X.ans[q.id]).length} من ${D.final.length}`,`Answered ${D.final.filter(q=>X.ans[q.id]).length} of ${D.final.length}`);
   const submit=()=>{X.done=Date.now();save();render();}, ask=el("span");
   const tick=()=>{const s=Math.max(0,LEN-Math.floor((Date.now()-X.start)/1000));t.textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;if(!s) submit();};
   up(); clock=setInterval(tick,1000); setTimeout(tick);
-  const send=btn("سلّم",()=>{const left=D.final.filter(q=>!X.ans[q.id]).length;if(!left||send.dataset.sure) return submit();send.dataset.sure=1;send.textContent=`باقي ${left} بدون جواب. سلّم على أي حال؟`;setTimeout(()=>{delete send.dataset.sure;send.textContent="سلّم";},5000);},"btn main");
-  return [el("h1",{},"فاينال تجريبي"),el("div",{className:"rowx stick"},t,n,el("span",{className:"sp"}),send),...D.final.map((q,i)=>question(q,i+1,{store:X.ans,reveal:false,after:up}))];
+  const send=btn(tr("سلّم","Submit"),()=>{const left=D.final.filter(q=>!X.ans[q.id]).length;if(!left||send.dataset.sure) return submit();send.dataset.sure=1;send.textContent=tr(`باقي ${left} بدون جواب. سلّم على أي حال؟`,`${left} unanswered. Submit anyway?`);setTimeout(()=>{delete send.dataset.sure;send.textContent=tr("سلّم","Submit");},5000);},"btn main");
+  return [el("h1",{},tr("فاينال تجريبي","Mock final")),el("div",{className:"rowx stick"},t,n,el("span",{className:"sp"}),send),...D.final.map((q,i)=>question(q,i+1,{store:X.ans,reveal:false,after:up}))];
 };
 V.wrong=()=>{
-  const w=wrongs(); if(!w.length) return [el("h1",{},"أغلاطي"),el("p",{className:"sub"},"ما عندك أغلاط الحين. أي سؤال تغلط فيه بيطلع هنا.")];
-  return [el("h1",{},"أغلاطي"),el("p",{className:"sub",style:"margin-bottom:22px"},"اقرأ الشرح، ثم اضغط \"حاول مرة ثانية\". السؤال يطلع من القائمة لما تجاوبه صح."),
+  const w=wrongs(); if(!w.length) return [el("h1",{},tr("أغلاطي","My mistakes")),el("p",{className:"sub"},tr("ما عندك أغلاط الحين. أي سؤال تغلط فيه بيطلع هنا.","No mistakes right now. Any question you miss will appear here."))];
+  return [el("h1",{},tr("أغلاطي","My mistakes")),el("p",{className:"sub",style:"margin-bottom:22px"},tr("اقرأ الشرح، ثم اضغط \"حاول مرة ثانية\". السؤال يطلع من القائمة لما تجاوبه صح.","Read the explanation, then click \"Try again\". A question leaves this list once you answer it correctly.")),
     ...w.map((q,i)=>{if(!P.ans[q.id]) P.ans[q.id]=P.exam.ans[q.id]||[];return question(q,i+1);})];
 };
-V.sheet=()=>[el("h1",{style:"margin-bottom:18px"},"ورقة آخر ساعة"),...blocks(D.sheet,"sheet")];
-V.play=()=>[el("h1",{},"مساحة حرة"),el("p",{className:"sub",style:"margin-bottom:18px"},"اكتب أي كود. الملفات اللي تنشئها تنحفظ في مجلد workspace جنب البرنامج."),editor({id:"play",code:'# اكتب كودك هنا\nname = input("Your name: ")\nfor i in range(3):\n    print(i, "Hello", name)\n',stdin:"Ahmed"})];
+V.sheet=()=>[el("h1",{style:"margin-bottom:18px"},tr("ورقة آخر ساعة","Last-hour sheet")),...blocks(D.sheet,"sheet")];
+V.play=()=>[el("h1",{},tr("مساحة حرة","Playground")),el("p",{className:"sub",style:"margin-bottom:18px"},tr("اكتب أي كود. الملفات اللي تنشئها تنحفظ في مجلد workspace جنب البرنامج.","Write any code. Files you create are saved in the workspace folder next to the app.")),editor({id:"play",code:tr('# اكتب كودك هنا','# write your code here')+'\nname = input("Your name: ")\nfor i in range(3):\n    print(i, "Hello", name)\n',stdin:"Ahmed"})];
 
 function render(){
   clearInterval(clock);
@@ -381,9 +400,10 @@ function render(){
 }
 addEventListener("hashchange",render);
 (async()=>{
-  try{[D,P]=await Promise.all([api("/content"),api("/progress")]);}
-  catch{$("#view").append(el("p",{},"ما قدرت أفتح المحتوى. اقفل النافذة وافتح EE202 من جديد."));return;}
+  try{let ar,en;[ar,en,P]=await Promise.all([api("/content"),api("/content.en"),api("/progress")]);ALL={ar,en};}
+  catch{$("#view").append(el("p",{},tr("ما قدرت أفتح المحتوى. اقفل النافذة وافتح EE202 من جديد.","Could not load the content. Close the window and open EE202 again.")));return;}
   P={seen:{},ans:{},done:{},drafts:{},stdin:{},exam:{ans:{}},...P};
+  setLang(P.lang==="en"?"en":"ar");
   document.documentElement.dataset.theme=P.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");
   render();
 })();

@@ -1,67 +1,87 @@
-# EE202 Final Exam Study App
+# EE202 Final App
 
-A study app for EE202 (Python and object-oriented programming) that runs on your own computer. It has lessons, a code editor that runs real Python, and questions and exercises that grade themselves.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/home-dark.png">
+  <img src="docs/home-light.png" alt="The app's home page, showing progress for each chapter">
+</picture>
 
-The lessons and buttons are in Arabic. The questions and code are in English, like the exam.
+Study app for the EE202 final: lessons, a Python editor, and self-grading questions, in English and Arabic.
 
-| Part | What you get |
+It covers Python and object-oriented programming as taught in EE202. Everything runs on your own computer with your own Python. There is nothing to sign up for and no packages to install.
+
+## Features
+
+- **74 lessons:** midterm review, Lists, Classes, Inheritance, and Files and Exceptions. You can edit and run every example.
+- **185 questions:** each has an explanation. 40 of them form a mock final with a 90-minute timer.
+- **24 coding exercises:** your code is tested automatically. Five of them make up a practical exam.
+- **Step-by-step view:** watch each variable change as the code runs.
+- **Two languages:** switch between English and Arabic at any time without losing progress.
+- **Saved progress:** answers, code and mistakes stay on your computer.
+
+## Screenshots
+
+**Step by step.** Variables that refer to the same list share a color.
+
+![An example paused at line 5, with the current variables beside the code](docs/step-by-step.png)
+
+| Graded exercises | Questions with explanations |
 |---|---|
-| Lessons | 74 lessons: midterm review, Lists, Classes, Inheritance, Files and Exceptions |
-| Questions | 185 questions with an explanation for every answer, including a timed 40-question mock final |
-| Coding exercises | 24 auto-graded exercises, including a full practical exam |
-| Step by step | Watch the variables change as each line runs |
+| ![An exercise with five passing tests and one failing test](docs/exercise.png) | ![A question showing the chosen answer, the correct answer and the reason](docs/question.png) |
 
-## Run it on Windows
+<details>
+<summary>Arabic version</summary>
 
-**1. Install Python (once)**
+![A lesson in Arabic, laid out from right to left](docs/arabic.png)
 
-Download it from [python.org/downloads](https://www.python.org/downloads/). On the first installer screen, **check `Add python.exe to PATH`**, then click Install. Skip this step if you already have Python.
+</details>
 
-**2. Download the app**
+## Install
 
-At the top of this page, click the green **Code** button, then **Download ZIP**.
+You need Windows and [Python 3](https://www.python.org/downloads/). When you install Python, check **Add python.exe to PATH** on the first screen.
 
-**3. Extract it**
+1. [Download the app as a ZIP](https://github.com/AbuAsker/EE202-Final-App/archive/refs/heads/main.zip).
+2. Right-click the ZIP and choose **Extract All**. The app does not run from inside the ZIP.
 
-Right-click the ZIP and choose **Extract All**. The app will not run from inside the ZIP.
+Or clone it with Git:
 
-**4. Start it**
+```bash
+git clone https://github.com/AbuAsker/EE202-Final-App.git
+```
+
+## Usage
 
 Double-click `EE202.bat`. The app opens in its own window.
 
-If you see **Windows protected your PC**, that is the usual warning for scripts downloaded from the internet. All the code is here for you to read first. To continue, click **More info**, then **Run anyway**.
+If Windows shows **Windows protected your PC**, click **More info**, then **Run anyway**. Windows shows this for scripts downloaded from the internet, and you can read all of the code here first.
 
-## Run it on Mac or Linux
-
-This has not been tested on Mac or Linux, but it should work. Open a terminal in the app folder and run:
+On macOS or Linux, run this command in the app folder. It should open the app in your browser, but it has not been tested there.
 
 ```bash
 python3 app.py
 ```
 
-It opens in your browser. Keep the terminal open while you study, and press `Ctrl+C` when you finish.
-
-## How to study with it
-
-1. Read a lesson and predict the example's output before you click **تشغيل** (Run).
-2. Not sure why you got that output? Click **خطوة بخطوة** (Step by step).
-3. Answer the chapter's questions, then do its coding exercises.
-4. Review the **أغلاطي** (My mistakes) page.
-5. Save the mock final for last.
-
-Your progress is saved automatically on your computer in `progress.json`. To start over, close the app and delete that file.
+To change the language, use the **عربي** or **English** button at the top of the menu.
 
 ## Troubleshooting
 
-| Problem | Fix |
+| Problem | Solution |
 |---|---|
-| A black window says Python is not installed | Reinstall Python and check `Add python.exe to PATH` |
-| Nothing happens after double-clicking | Make sure you extracted the ZIP. Then open a terminal in the folder and run `python app.py` to see the error |
-| Your code is stopped after 8 seconds | It probably has an infinite loop |
-| You downloaded a newer version and want your old progress | Copy `progress.json` from the old folder to the new one |
+| "Python is not installed" appears | Reinstall Python and check **Add python.exe to PATH**. |
+| Nothing opens | Check that you extracted the ZIP. Then run `python app.py` in the folder to see the error. |
+| Your code stops after 8 seconds | It probably has an infinite loop. |
+| You want to keep your progress in a newer version | Copy `progress.json` from the old folder to the new one. |
+| You want to start over | Close the app and delete `progress.json`. |
 
-## Notes
+## Security
 
-- The questions are written around the course topics. They are **not a copy of any exam**, and they do not replace the slides.
-- Answers to the output questions were checked by running the code. Found a mistake? Open an **Issue** on this page.
-- The app runs whatever code you type, with your own user permissions. Do not paste code you do not trust.
+The app runs the code you type with your own user permissions, so do not paste code you do not trust. It accepts connections only from your own computer.
+
+## Contributing
+
+Found a wrong answer or an unclear lesson? [Open an issue](https://github.com/AbuAsker/EE202-Final-App/issues). Pull requests are welcome. For a large change, open an issue first.
+
+The questions are original practice on the course topics. They are not copied from an exam and do not replace the course slides.
+
+## Maintainer
+
+[@AbuAsker](https://github.com/AbuAsker)
