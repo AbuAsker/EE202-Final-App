@@ -85,3 +85,7 @@ The questions are original practice on the course topics. They are not copied fr
 ## Maintainer
 
 [@AbuAsker](https://github.com/AbuAsker)
+
+## License
+
+[MIT](LICENSE) © 2026 AbuAsker
