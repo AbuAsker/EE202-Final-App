@@ -11,9 +11,9 @@ It covers Python and object-oriented programming as taught in EE202. Everything 
 
 ## Features
 
-- **74 lessons:** midterm review, Lists, Classes, Inheritance, and Files and Exceptions. You can edit and run every example.
-- **185 questions:** each has an explanation. 40 of them form a mock final with a 90-minute timer.
-- **24 coding exercises:** your code is tested automatically. Five of them make up a practical exam.
+- **96 lessons:** midterm review, Lists, Classes, Inheritance, and Files and Exceptions. You can edit and run every example.
+- **251 questions:** each has an explanation. 40 of them form a mock final with a 90-minute timer.
+- **29 coding exercises:** your code is tested automatically. Five of them make up a practical exam.
 - **Step-by-step view:** watch each variable change as the code runs.
 - **Two languages:** switch between English and Arabic at any time without losing progress.
 - **Saved progress:** answers, code and mistakes stay on your computer.
@@ -79,6 +79,8 @@ The app runs the code you type with your own user permissions, so do not paste c
 ## Contributing
 
 Found a wrong answer or an unclear lesson? [Open an issue](https://github.com/AbuAsker/EE202-Final-App/issues). Pull requests are welcome. For a large change, open an issue first.
+
+Lessons and questions are in `content.json` (Arabic) and `content.en.json` (English). After editing them, run `python check.py`. It runs every example, question and exercise, and confirms that the two languages match.
 
 The questions are original practice on the course topics. They are not copied from an exam and do not replace the course slides.
 
