@@ -222,7 +222,7 @@
      "hot": false,
      "blocks": [
       {
-       "html": "<h3>Terms</h3>\n<div class=\"tw\"><table>\n<thead>\n<tr>\n<th>Term</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Function header</td>\n<td><code dir=\"ltr\">def</code>, the name, the parameter list, and <code dir=\"ltr\">:</code></td>\n</tr>\n<tr>\n<td>Formal parameter</td>\n<td>The variable in the definition</td>\n</tr>\n<tr>\n<td>Actual parameter / argument</td>\n<td>The value you pass in the call</td>\n</tr>\n<tr>\n<td>None function (void)</td>\n<td>A function that prints or does something without returning a value</td>\n</tr>\n<tr>\n<td>Call <strong>stack</strong></td>\n<td>Where parameters and local variables live, <strong>last in, first out</strong></td>\n</tr>\n<tr>\n<td>Stub</td>\n<td>A simple but incomplete version of a function</td>\n</tr>\n<tr>\n<td>Top-down</td>\n<td>Implement functions from top to bottom, using stubs</td>\n</tr>\n<tr>\n<td>Bottom-up</td>\n<td>From the bottom to the top, testing each function by itself</td>\n</tr>\n<tr>\n<td>Stepwise refinement</td>\n<td>Break a big problem into parts (divide and conquer)</td>\n</tr>\n</tbody>\n</table></div>\n<h3>Which call is valid? With <code dir=\"ltr\">def f(p1, p2, p3, p4)</code></h3>\n<div class=\"tw\"><table>\n<thead>\n<tr>\n<th>Call</th>\n<th></th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code dir=\"ltr\">f(1, 2, 3, 4)</code></td>\n<td><b class=\"yes\">✓</b></td>\n</tr>\n<tr>\n<td><code dir=\"ltr\">f(p1=1, p2=2, p3=3, p4=4)</code></td>\n<td><b class=\"yes\">✓</b></td>\n</tr>\n<tr>\n<td><code dir=\"ltr\">f(1, 2, p4=3, p3=4)</code></td>\n<td><b class=\"yes\">✓</b> keyword order does not matter</td>\n</tr>\n<tr>\n<td><code dir=\"ltr\">f(p1=1, 2, 3, 4)</code></td>\n<td><b class=\"no\">✗</b> positional after keyword</td>\n</tr>\n<tr>\n<td><code dir=\"ltr\">f(p1=1, p2=2, p3=3, 4)</code></td>\n<td><b class=\"no\">✗</b> same reason</td>\n</tr>\n<tr>\n<td><code dir=\"ltr\">f(1, 2, 3)</code></td>\n<td><b class=\"no\">✗</b> one is missing</td>\n</tr>\n<tr>\n<td><code dir=\"ltr\">f(1, p1=2, p2=3, p3=4)</code></td>\n<td><b class=\"no\">✗</b> p1 gets two values</td>\n</tr>\n</tbody>\n</table></div>\n<h3>Pass by value or pass by reference?</h3>\n<p>The slides and the book say <strong>pass-by-value</strong>, where the value is a <strong>reference</strong> to the object. With lists they call it <strong>pass-by-sharing</strong>.\n If the question says &quot;the value of the argument is passed to the parameter&quot;, the answer is <strong>pass by value</strong>.</p>\n<h3>A variable that may never be created</h3>\n<p>A variable you create inside an <code dir=\"ltr\">if</code> does not exist when the condition is false, and using it later is a <code dir=\"ltr\">NameError</code>. A <code dir=\"ltr\">for</code> variable does stay after the loop.</p>\n<h3>Modules</h3>\n<p>The file <code dir=\"ltr\">GCDFunction.py</code> contains <code dir=\"ltr\">gcd</code>. From another file: <code dir=\"ltr\">from GCDFunction import gcd</code>. Put the <code dir=\"ltr\">main()</code> call under <code dir=\"ltr\">if __name__ == &quot;__main__&quot;:</code> so that it does not run on import.</p>\n<p>Benefits of functions: reuse, information hiding, and less complexity.</p>\n"
+       "html": "<h3>Terms</h3>\n<div class=\"tw\"><table>\n<thead>\n<tr>\n<th>Term</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Function header</td>\n<td><code dir=\"ltr\">def</code>, the name, the parameter list, and <code dir=\"ltr\">:</code></td>\n</tr>\n<tr>\n<td>Formal parameter</td>\n<td>The variable in the definition</td>\n</tr>\n<tr>\n<td>Actual parameter / argument</td>\n<td>The value you pass in the call</td>\n</tr>\n<tr>\n<td>None function (void)</td>\n<td>A function that prints or does something without returning a value</td>\n</tr>\n<tr>\n<td>Call <strong>stack</strong></td>\n<td>Where parameters and local variables live, <strong>last in, first out</strong></td>\n</tr>\n<tr>\n<td>Stub</td>\n<td>A simple but incomplete version of a function</td>\n</tr>\n<tr>\n<td>Top-down</td>\n<td>Implement functions from top to bottom, using stubs</td>\n</tr>\n<tr>\n<td>Bottom-up</td>\n<td>From the bottom to the top, testing each function by itself</td>\n</tr>\n<tr>\n<td>Stepwise refinement</td>\n<td>Break a big problem into parts (divide and conquer)</td>\n</tr>\n</tbody>\n</table></div>\n<h3>Which call is valid? With <code dir=\"ltr\">def f(p1, p2, p3, p4)</code></h3>\n<div class=\"tw\"><table>\n<thead>\n<tr>\n<th>Call</th>\n<th></th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code dir=\"ltr\">f(1, 2, 3, 4)</code></td>\n<td><b class=\"yes\">✓</b></td>\n</tr>\n<tr>\n<td><code dir=\"ltr\">f(p1=1, p2=2, p3=3, p4=4)</code></td>\n<td><b class=\"yes\">✓</b></td>\n</tr>\n<tr>\n<td><code dir=\"ltr\">f(1, 2, p4=3, p3=4)</code></td>\n<td><b class=\"yes\">✓</b> keyword order does not matter</td>\n</tr>\n<tr>\n<td><code dir=\"ltr\">f(p1=1, 2, 3, 4)</code></td>\n<td><b class=\"no\">✗</b> positional after keyword</td>\n</tr>\n<tr>\n<td><code dir=\"ltr\">f(p1=1, p2=2, p3=3, 4)</code></td>\n<td><b class=\"no\">✗</b> same reason</td>\n</tr>\n<tr>\n<td><code dir=\"ltr\">f(1, 2, 3)</code></td>\n<td><b class=\"no\">✗</b> one is missing</td>\n</tr>\n<tr>\n<td><code dir=\"ltr\">f(1, p1=2, p2=3, p3=4)</code></td>\n<td><b class=\"no\">✗</b> p1 gets two values</td>\n</tr>\n</tbody>\n</table></div>\n<h3>Pass by value or pass by reference?</h3>\n<p>The slides and the book say <strong>pass-by-value</strong>, where the value is a <strong>reference</strong> to the object. With lists they call it <strong>pass-by-sharing</strong>.\n If the question says &quot;the value of the argument is passed to the parameter&quot;, the answer is <strong>pass by value</strong>.</p>\n<h3>A variable that may never be created</h3>\n<p>A variable you create inside an <code dir=\"ltr\">if</code> does not exist when the condition is false, and using it later is a <code dir=\"ltr\">NameError</code>. A <code dir=\"ltr\">for</code> variable does stay after the loop.</p>\n<h3>Modules</h3>\n<p>The file <code dir=\"ltr\">GCDFunction.py</code> contains <code dir=\"ltr\">gcd</code>. From another file: <code dir=\"ltr\">from GCDFunction import gcd</code>.</p>\n<p>Benefits of functions: reuse, information hiding, and less complexity.</p>\n"
       },
       {
        "code": "def f(p1, p2, p3, p4):\n    return [p1, p2, p3, p4]\n\nfor call in [\"f(1, 2, 3, 4)\", \"f(1, 2, p4=3, p3=4)\", \"f(p1=1, 2, 3, 4)\", \"f(1, 2, 3)\", \"f(1, p1=2, p2=3, p3=4)\"]:\n    try:\n        print(f\"{call:26}\", eval(call))\n    except Exception as ex:                 # SyntaxError or TypeError\n        print(f\"{call:26}\", type(ex).__name__)\n\ndef nPrint(message, n):\n    while n > 0:\n        print(message, end=\" \")\n        n -= 1\nk = 2\nnPrint(\"hi\", k)\nprint(\"| k is still\", k)\n\ndef area(width=1, height=2):\n    return width * height\nprint(area(), area(4, 2.5), area(height=5, width=3), area(width=1.2))\n\nx = -1\nif x > 0:\n    y = 4\ntry:\n    print(y)\nexcept NameError as ex:\n    print(\"NameError:\", ex)",
@@ -232,18 +232,18 @@
      "id": "mid-calls"
     },
     {
-     "title": "Extra: recursion, decorators and generators",
+     "id": "mid-programs",
+     "title": "Programs from the slides (know each idea)",
      "hot": false,
      "blocks": [
       {
-       "html": "<p>These are not in the current functions slides. Take them as a general idea if you have time.</p>\n<div class=\"tw\"><table>\n<thead>\n<tr>\n<th>Idea</th>\n<th>Definition</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Nested function</td>\n<td>A function defined inside another function</td>\n</tr>\n<tr>\n<td>Recursive function</td>\n<td>A function that <strong>calls itself</strong>. It needs a <strong>base case</strong> to stop at</td>\n</tr>\n<tr>\n<td>No base case</td>\n<td>The stack fills up and you get a <code dir=\"ltr\">RecursionError</code></td>\n</tr>\n<tr>\n<td>Decorator</td>\n<td>A function that takes a function and returns a new, changed one. Written above the definition as <code dir=\"ltr\">@name</code></td>\n</tr>\n<tr>\n<td>Generator</td>\n<td>A function with <code dir=\"ltr\">yield</code>. It gives values one at a time instead of a full list</td>\n</tr>\n</tbody>\n</table></div>\n<div class=\"note trap\"><p>A decorator returns a <strong>function</strong>, not the function's result.</p></div>"
+       "html": "<p>These programs come from the lectures. Expect a tracing or \"complete the line\" question on them.</p>\n<div class=\"tw\"><table>\n<thead><tr><th>Program</th><th>Idea</th></tr></thead>\n<tbody>\n<tr><td>BMI</td><td>Weight ÷ height squared, then <code dir=\"ltr\">if / elif</code> in order</td></tr>\n<tr><td>Tax</td><td>Each bracket has its own rate, not one rate on the whole amount</td></tr>\n<tr><td>Lottery</td><td><code dir=\"ltr\">//10</code> and <code dir=\"ltr\">%10</code> split the two digits, and the strongest condition is tested first</td></tr>\n<tr><td>Loan</td><td>Monthly rate = annual rate ÷ 1200</td></tr>\n<tr><td>Distance</td><td><code dir=\"ltr\">** 0.5</code> is the square root</td></tr>\n<tr><td>Doubling tuition</td><td><code dir=\"ltr\">while</code>, because the number of rounds is unknown</td></tr>\n<tr><td>Monte Carlo</td><td>Share of points inside the circle × 4 ≈ π</td></tr>\n<tr><td>Calendar</td><td>Stepwise refinement: <code dir=\"ltr\">printCalendar</code> splits into <code dir=\"ltr\">readInput</code> and <code dir=\"ltr\">printMonth</code>, then title and body, down to <code dir=\"ltr\">isLeapYear</code></td></tr>\n</tbody></table></div>"
       },
       {
-       "code": "def factorial(n):\n    if n <= 1:                 # base case\n        return 1\n    return n * factorial(n - 1)\nprint(factorial(5))\n\ndef endless(n):\n    return endless(n)\ntry:\n    endless(1)\nexcept RecursionError as ex:\n    print(\"RecursionError\")\n\ndef three_times(func):         # decorator\n    def inner():\n        for _ in range(3):\n            func()\n    return inner               # no parentheses: return the function itself\n\n@three_times\ndef hello():\n    print(\"Hello\", end=\" \")\nhello()\nprint()\n\ndef codes():                   # generator\n    for a in range(2):\n        for b in range(3):\n            yield f\"{a}{b}\"\nprint(list(codes()))",
+       "code": "import random\n\n# 1) BMI\nweight, height = 70, 1.75            # kg, m\nbmi = weight / height ** 2\nif bmi < 18.5:\n    status = \"Underweight\"\nelif bmi < 25:\n    status = \"Normal\"\nelif bmi < 30:\n    status = \"Overweight\"\nelse:\n    status = \"Obese\"\nprint(\"BMI:\", round(bmi, 2), status)\n\n# 2) tax in brackets (single filer): each part has its own rate\nincome = 10000\nif income <= 8350:\n    tax = income * 0.10\nelif income <= 33950:\n    tax = 8350 * 0.10 + (income - 8350) * 0.15\nelse:\n    tax = 8350 * 0.10 + (33950 - 8350) * 0.15 + (income - 33950) * 0.25\nprint(\"tax:\", round(tax, 2))\n\n# 3) lottery: two digits\nlottery, guess = random.randint(10, 99), 27\nl1, l2 = lottery // 10, lottery % 10\ng1, g2 = guess // 10, guess % 10\nif guess == lottery:\n    award = 10000                    # exact order\nelif g1 == l2 and g2 == l1:\n    award = 3000                     # any order\nelif g1 in (l1, l2) or g2 in (l1, l2):\n    award = 1000                     # one digit\nelse:\n    award = 0\nprint(\"lottery\", lottery, \"award\", award)\n\n# 4) loan payment\nrate, years, amount = 5.75 / 1200, 15, 250000      # monthly rate\nmonthly = amount * rate / (1 - 1 / (1 + rate) ** (years * 12))\nprint(\"monthly:\", int(monthly * 100) / 100, \"total:\", int(monthly * 12 * years * 100) / 100)\n\n# 5) distance between two points\nx1, y1, x2, y2 = 1.5, -3.4, 4, 5\nprint(\"distance:\", ((x2 - x1) ** 2 + (y2 - y1) ** 2) ** 0.5)\n\n# 6) when does the tuition double? 7% a year\nyear, tuition = 0, 10000\nwhile tuition < 20000:\n    year += 1\n    tuition *= 1.07\nprint(\"doubled after\", year, \"years\")\n\n# 7) Monte Carlo: estimate pi with random points\nhits = 0\nfor i in range(100000):\n    x, y = random.random() * 2 - 1, random.random() * 2 - 1\n    if x * x + y * y <= 1:\n        hits += 1\nprint(\"pi is about\", 4 * hits / 100000)\n\n# 8) calendar helpers (stepwise refinement: small functions first)\ndef isLeapYear(year):\n    return year % 400 == 0 or (year % 4 == 0 and year % 100 != 0)\n\ndef getNumOfDaysInMonth(year, month):\n    if month == 2:\n        return 29 if isLeapYear(year) else 28\n    return 30 if month in (4, 6, 9, 11) else 31\n\nprint(getNumOfDaysInMonth(2024, 2), getNumOfDaysInMonth(2026, 2))",
        "stdin": ""
       }
-     ],
-     "id": "mid-extrafun"
+     ]
     },
     {
      "title": "Strings and formatting",
@@ -1760,10 +1760,10 @@
      "hot": false,
      "blocks": [
       {
-       "html": "<p><strong>Method:</strong> draw a box for each list and an arrow from each variable to its box. <code dir=\"ltr\">=</code> only moves the arrow. <code dir=\"ltr\">[ ... ]</code>, <code dir=\"ltr\">[:]</code> and <code dir=\"ltr\">+</code> make a new box.</p>\n<div class=\"tw\"><table>\n<thead>\n<tr>\n<th>Code</th>\n<th>Same box?</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code dir=\"ltr\">b = a</code></td>\n<td>Same</td>\n</tr>\n<tr>\n<td><code dir=\"ltr\">b = a[:]</code>, <code dir=\"ltr\">a.copy()</code> or <code dir=\"ltr\">list(a)</code></td>\n<td>New</td>\n</tr>\n<tr>\n<td><code dir=\"ltr\">b = a + [1]</code></td>\n<td>New</td>\n</tr>\n<tr>\n<td><code dir=\"ltr\">a += [1]</code></td>\n<td><strong>Same</strong> (changed in place)</td>\n</tr>\n<tr>\n<td><code dir=\"ltr\">a = a + [1]</code></td>\n<td><strong>New</strong>, and other names stay on the old one</td>\n</tr>\n</tbody>\n</table></div>\n<div class=\"note trap\"><p><strong>Shallow copy:</strong> <code dir=\"ltr\">b = a[:]</code> copies only the first level. A list inside it is still shared.</p></div><div class=\"note trap\"><p><code dir=\"ltr\">[[0] * 2] * 3</code> makes <strong>the same row</strong> 3 times! Correct: <code dir=\"ltr\">[[0] * 2 for i in range(3)]</code>.</p></div><div class=\"note tip\"><p>Click <strong>Step by step</strong>: variables that point to the same list get <strong>the same color</strong>.</p></div>"
+       "html": "<p><strong>Method:</strong> draw a box for each list and an arrow from each variable to its box. <code dir=\"ltr\">=</code> only moves the arrow. <code dir=\"ltr\">[ ... ]</code>, <code dir=\"ltr\">[:]</code> and <code dir=\"ltr\">+</code> make a new box.</p>\n<div class=\"tw\"><table>\n<thead>\n<tr>\n<th>Code</th>\n<th>Same box?</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code dir=\"ltr\">b = a</code></td>\n<td>Same</td>\n</tr>\n<tr>\n<td><code dir=\"ltr\">b = a[:]</code>, <code dir=\"ltr\">a.copy()</code> or <code dir=\"ltr\">list(a)</code></td>\n<td>New</td>\n</tr>\n<tr>\n<td><code dir=\"ltr\">b = a + [1]</code></td>\n<td>New</td>\n</tr>\n<tr>\n<td><code dir=\"ltr\">a += [1]</code></td>\n<td><strong>Same</strong> (changed in place)</td>\n</tr>\n<tr>\n<td><code dir=\"ltr\">a = a + [1]</code></td>\n<td><strong>New</strong>, and other names stay on the old one</td>\n</tr>\n</tbody>\n</table></div>\n<div class=\"note tip\"><p>Click <strong>Step by step</strong>: variables that point to the same list get <strong>the same color</strong>.</p></div>"
       },
       {
-       "code": "a = [1, 2]\nb = a\nb += [3]            # the same list\nprint(a, b)\nb = b + [4]         # a new list for b\nprint(a, b)\n\ninner = [[1], [2]]\nshallow = inner[:]\nshallow.append([3])\nshallow[0].append(99)\nprint(inner, shallow)\n\ngrid = [[0] * 2] * 3\ngrid[0][0] = 5\nprint(grid)\ngood = [[0] * 2 for i in range(3)]\ngood[0][0] = 5\nprint(good)",
+       "code": "a = [1, 2]\nb = a\nb += [3]            # the same list\nprint(a, b)\nb = b + [4]         # a new list for b\nprint(a, b)",
        "stdin": ""
       }
      ],
@@ -1822,7 +1822,7 @@
      "id": "lists-15"
     },
     {
-     "title": "Searching and sorting (extra)",
+     "title": "Searching and sorting",
      "hot": false,
      "blocks": [
       {
@@ -1836,42 +1836,14 @@
      "id": "lists-16"
     },
     {
-     "title": "Nested lists (rows and columns)",
-     "hot": false,
-     "blocks": [
-      {
-       "html": "<p><code dir=\"ltr\">m[r][c]</code>: the first number is the <strong>row</strong> and the second is the <strong>column</strong>. Each row is a list of its own.</p>\n<div class=\"tw\"><table>\n<thead>\n<tr>\n<th>Code</th>\n<th>With <code dir=\"ltr\">m = [[1, 2, 3], [4, 5, 6]]</code></th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code dir=\"ltr\">m[0][2]</code></td>\n<td>3</td>\n</tr>\n<tr>\n<td><code dir=\"ltr\">len(m)</code></td>\n<td>2, the number of rows</td>\n</tr>\n<tr>\n<td><code dir=\"ltr\">len(m[0])</code></td>\n<td>3, the number of columns</td>\n</tr>\n<tr>\n<td><code dir=\"ltr\">m[1]</code></td>\n<td>The whole row <code dir=\"ltr\">[4, 5, 6]</code></td>\n</tr>\n<tr>\n<td><code dir=\"ltr\">m[2][0]</code></td>\n<td>IndexError</td>\n</tr>\n</tbody>\n</table></div>\n<h3>What are you moving over?</h3>\n<ul>\n<li><code dir=\"ltr\">m[i][1]</code> with i changing goes down the second <strong>column</strong>.</li>\n<li><code dir=\"ltr\">m[1][i]</code> with i changing goes along the second <strong>row</strong>.</li>\n</ul>\n<h3>Comprehension: one list or nested?</h3>\n<div class=\"tw\"><table>\n<thead>\n<tr>\n<th>Code</th>\n<th>Result</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code dir=\"ltr\">[[x, x + 1] for x in range(3)]</code></td>\n<td>3 rows</td>\n</tr>\n<tr>\n<td><code dir=\"ltr\">[[x, y] for x in range(4) for y in range(4)]</code></td>\n<td>16 elements (4 × 4), each a pair</td>\n</tr>\n<tr>\n<td><code dir=\"ltr\">[x for row in m for x in row]</code></td>\n<td>Flattens everything into one list</td>\n</tr>\n</tbody>\n</table></div>\n<ul>\n<li><code dir=\"ltr\">len</code> counts only the first level. Rows can have different lengths, so use <code dir=\"ltr\">len(m[row])</code>, not a fixed number.</li>\n<li><code dir=\"ltr\">points.sort()</code> sorts by the <strong>first element</strong> of each row, and looks at the second on a tie. But <code dir=\"ltr\">row.sort()</code> sorts inside the row.</li>\n<li><code dir=\"ltr\">sum(m)</code> is an error, because its elements are lists. Add each row: <code dir=\"ltr\">sum(row)</code>.</li>\n<li>Three levels: <code dir=\"ltr\">data[1][0][0]</code>. Open one level at a time from the left.</li>\n</ul>\n"
-      },
-      {
-       "code": "m = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\nprint(m[0][2], len(m), len(m[0]))\nfor i in range(3):\n    print(m[i][1], end=\" \")          # the second column\nprint(\"|\", end=\" \")\nfor i in range(3):\n    print(m[1][i], end=\" \")          # the second row\nprint()\n\nbig = m[0][0]\nfor row in m:                        # the largest of all\n    for value in row:\n        if value > big:\n            big = value\nprint(\"max:\", big, \"| row sums:\", [sum(row) for row in m])\n\nfor c in range(len(m[0])):           # the sum of each column\n    total = 0\n    for r in range(len(m)):\n        total += m[r][c]\n    print(\"column\", c, \"=\", total)\n\nprint(len([[x, y] for x in range(4) for y in range(4)]), [x for row in m for x in row])\npoints = [[3, 1.5], [1, 9], [1, 2]]\npoints.sort()\nprint(points)\ndata = [[[1, 2], [3, 4]], [[5, 6], [7, 8]]]\nprint(data[1][0][0], data[0][1])",
-       "stdin": ""
-      }
-     ],
-     "id": "lists-grid"
-    },
-    {
-     "title": "tuple, set and dict in brief",
-     "hot": false,
-     "blocks": [
-      {
-       "html": "<div class=\"tw\"><table>\n<thead>\n<tr>\n<th>Type</th>\n<th>Form</th>\n<th>Ordered?</th>\n<th>Can change?</th>\n<th>Allows repeats?</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>list</td>\n<td><code dir=\"ltr\">[1, 2]</code></td>\n<td>Yes</td>\n<td><strong>Yes</strong></td>\n<td>Yes</td>\n</tr>\n<tr>\n<td>tuple</td>\n<td><code dir=\"ltr\">(1, 2)</code></td>\n<td>Yes</td>\n<td><strong>No</strong></td>\n<td>Yes</td>\n</tr>\n<tr>\n<td>set</td>\n<td><code dir=\"ltr\">{1, 2}</code></td>\n<td>No</td>\n<td>Yes</td>\n<td>No</td>\n</tr>\n<tr>\n<td>dict</td>\n<td><code dir=\"ltr\">{&quot;a&quot;: 1}</code></td>\n<td>Key and value</td>\n<td>Yes</td>\n<td>Keys do not repeat</td>\n</tr>\n</tbody>\n</table></div>\n<ul>\n<li>Indexing and slicing a tuple work <strong>exactly</strong> like a list. The difference: <code dir=\"ltr\">t[0] = 5</code> is a TypeError.</li>\n<li><code dir=\"ltr\">(5)</code> is a number, and <code dir=\"ltr\">(5,)</code> is a tuple with one element.</li>\n<li>A function with <code dir=\"ltr\">return a, b</code> returns a tuple.</li>\n<li>&quot;Holds any types and <strong>cannot be altered</strong> after creation&quot; means a tuple.</li>\n<li>A tuple that contains a list? The list inside can still change.</li>\n<li>Empty braces <code dir=\"ltr\">{}</code> make a <strong>dict</strong>, not a set.</li>\n</ul>\n"
-      },
-      {
-       "code": "t = (10, 20, 30, 40, 50)\nprint(t[2:4], t[:2], t[-1], type((5)), type((5,)))\ntry:\n    t[0] = 1\nexcept TypeError as ex:\n    print(\"TypeError:\", ex)\n\nmixed = (1, [2, 3])\nmixed[1].append(4)               # the list inside can change\nprint(mixed)\nprint(sorted({3, 1, 3, 2}), type({}))\nages = {\"Ahmed\": 20}\nages[\"Sara\"] = 21\nprint(ages[\"Sara\"], \"Ahmed\" in ages, list(ages))",
-       "stdin": ""
-      }
-     ],
-     "id": "lists-tuples"
-    },
-    {
      "title": "More exam tricks: lists",
      "hot": false,
      "blocks": [
       {
-       "html": "<ol>\n<li><strong>A variable named <code dir=\"ltr\">list</code>, <code dir=\"ltr\">sum</code> or <code dir=\"ltr\">max</code></strong>: the code runs, but the original function is <strong>lost</strong> afterwards. <code dir=\"ltr\">list = 5 * [0]</code> and then <code dir=\"ltr\">list(&quot;ab&quot;)</code> is a TypeError. The slides and questions use these names a lot.</li>\n<li><strong><code dir=\"ltr\">list3 = list1.reverse()</code></strong>: list1 is reversed and list3 becomes None. If <code dir=\"ltr\">list2 = reverse(list1)</code> came first, with your own function that returns a copy, list2 is independent.</li>\n<li><strong>Growing a list inside its own loop</strong>: <code dir=\"ltr\">for x in a: a.append(x)</code> never ends.</li>\n<li><strong>Shifting right</strong> correctly starts from the <strong>end</strong>: <code dir=\"ltr\">for i in range(len(a) - 1, 0, -1)</code>.</li>\n<li><strong><code dir=\"ltr\">insert(0, x)</code> in a loop</strong> reverses the order. <code dir=\"ltr\">append</code> keeps it.</li>\n<li><strong>Letters instead of numbers with append/pop/insert</strong>: draw the list after every line, not after every round.</li>\n<li><strong><code dir=\"ltr\">in</code> compares the whole element</strong>: <code dir=\"ltr\">1 in [[1, 2]]</code> is false, because the element is <code dir=\"ltr\">[1, 2]</code>.</li>\n<li><strong><code dir=\"ltr\">a == b</code> and <code dir=\"ltr\">a is b</code></strong>: the first means the same content, the second the same object.</li>\n<li><strong>A list times zero or a negative number</strong> gives <code dir=\"ltr\">[]</code>.</li>\n<li><strong>Reading numbers on one line</strong>: <code dir=\"ltr\">[eval(x) for x in input().split()]</code>. <code dir=\"ltr\">split</code> with nothing ignores extra spaces, but <code dir=\"ltr\">split(&quot; &quot;)</code> does not.</li>\n</ol>\n"
+       "html": "<ol>\n<li><strong>A variable named <code dir=\"ltr\">list</code>, <code dir=\"ltr\">sum</code> or <code dir=\"ltr\">max</code></strong>: the code runs, but the original function is <strong>lost</strong> afterwards. <code dir=\"ltr\">list = 5 * [0]</code> and then <code dir=\"ltr\">list(&quot;ab&quot;)</code> is a TypeError. The slides and questions use these names a lot.</li>\n<li><strong><code dir=\"ltr\">list3 = list1.reverse()</code></strong>: list1 is reversed and list3 becomes None. If <code dir=\"ltr\">list2 = reverse(list1)</code> came first, with your own function that returns a copy, list2 is independent.</li>\n<li><strong>Growing a list inside its own loop</strong>: <code dir=\"ltr\">for x in a: a.append(x)</code> never ends.</li>\n<li><strong>Shifting right</strong> correctly starts from the <strong>end</strong>: <code dir=\"ltr\">for i in range(len(a) - 1, 0, -1)</code>.</li>\n<li><strong><code dir=\"ltr\">insert(0, x)</code> in a loop</strong> reverses the order. <code dir=\"ltr\">append</code> keeps it.</li>\n<li><strong>Letters instead of numbers with append/pop/insert</strong>: draw the list after every line, not after every round.</li>\n<li><strong><code dir=\"ltr\">a == b</code> and <code dir=\"ltr\">a is b</code></strong>: the first means the same content, the second the same object.</li>\n<li><strong>A list times zero or a negative number</strong> gives <code dir=\"ltr\">[]</code>.</li>\n<li><strong>Reading numbers on one line</strong>: <code dir=\"ltr\">[eval(x) for x in input().split()]</code>. <code dir=\"ltr\">split</code> with nothing ignores extra spaces, but <code dir=\"ltr\">split(&quot; &quot;)</code> does not.</li>\n</ol>\n"
       },
       {
-       "code": "def demo():\n    list = 5 * [0]                  # this hides the real list\n    try:\n        return list(\"ab\")\n    except TypeError as ex:\n        return f\"TypeError: {ex}\"\nprint(demo())\n\ndef reverse(lst):\n    result = []\n    for element in lst:\n        result.insert(0, element)\n    return result\nlist1 = [1, 2, 3]\nlist2 = reverse(list1)\nlist3 = list1.reverse()\nprint(list1, list2, list3, list1 == list2, list1 is list2)\n\na = [1, 2, 3, 4]\nlast = a[-1]\nfor i in range(len(a) - 1, 0, -1):  # from the end\n    a[i] = a[i - 1]\na[0] = last\nprint(\"rotated right:\", a)\n\nprint(1 in [[1, 2]], [1, 2] in [[1, 2]], [7] * 0)\nprint(\"10  20\".split(), \"10  20\".split(\" \"))",
+       "code": "def demo():\n    list = 5 * [0]                  # this hides the real list\n    try:\n        return list(\"ab\")\n    except TypeError as ex:\n        return f\"TypeError: {ex}\"\nprint(demo())\n\ndef reverse(lst):\n    result = []\n    for element in lst:\n        result.insert(0, element)\n    return result\nlist1 = [1, 2, 3]\nlist2 = reverse(list1)\nlist3 = list1.reverse()\nprint(list1, list2, list3, list1 == list2, list1 is list2)\n\na = [1, 2, 3, 4]\nlast = a[-1]\nfor i in range(len(a) - 1, 0, -1):  # from the end\n    a[i] = a[i - 1]\na[0] = last\nprint(\"rotated right:\", a)\n\nprint([7] * 0)\nprint(\"10  20\".split(), \"10  20\".split(\" \"))",
        "stdin": ""
       }
      ],
@@ -2720,150 +2692,6 @@
      "why": "It finds the smallest (2) and swaps it with the first element (6). It is a swap, not a shift."
     },
     {
-     "id": "lists36",
-     "q": "What is displayed?",
-     "code": "m = [[2, 4, 6], [1, 3, 5]]\nprint(m[1][0], len(m), len(m[1]))",
-     "opts": [
-      {
-       "h": "<code dir=\"ltr\">2 2 3</code>",
-       "ok": false
-      },
-      {
-       "h": "<code dir=\"ltr\">1 3 2</code>",
-       "ok": false
-      },
-      {
-       "h": "<code dir=\"ltr\">4 2 3</code>",
-       "ok": false
-      },
-      {
-       "h": "<code dir=\"ltr\">1 2 3</code>",
-       "ok": true
-      }
-     ],
-     "why": "<code dir=\"ltr\">m[1][0]</code> is the second row, first column. <code dir=\"ltr\">len(m)</code> is the number of rows."
-    },
-    {
-     "id": "lists37",
-     "q": "What is displayed?",
-     "code": "m = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\nfor i in range(3):\n    print(m[i][2], end=\" \")",
-     "opts": [
-      {
-       "h": "<code dir=\"ltr\">3 6 9</code>",
-       "ok": true
-      },
-      {
-       "h": "<code dir=\"ltr\">1 5 9</code>",
-       "ok": false
-      },
-      {
-       "h": "<code dir=\"ltr\">3 5 7</code>",
-       "ok": false
-      },
-      {
-       "h": "<code dir=\"ltr\">7 8 9</code>",
-       "ok": false
-      }
-     ],
-     "why": "The column is fixed (2) and the row changes, so we go down the third column."
-    },
-    {
-     "id": "lists38",
-     "q": "How many elements does <code>[[x, y] for x in range(5) for y in range(3)]</code> have?",
-     "code": "",
-     "opts": [
-      {
-       "h": "15",
-       "ok": true
-      },
-      {
-       "h": "30",
-       "ok": false
-      },
-      {
-       "h": "8",
-       "ok": false
-      },
-      {
-       "h": "5",
-       "ok": false
-      }
-     ],
-     "why": "5 × 3 = 15 pairs. <code dir=\"ltr\">len</code> counts the pairs, not the numbers inside them."
-    },
-    {
-     "id": "lists39",
-     "q": "What is displayed?",
-     "code": "rows = [[8, 3], [2, 9], [2, 1]]\nrows.sort()\nprint(rows)",
-     "opts": [
-      {
-       "h": "<code dir=\"ltr\">[[3, 8], [2, 9], [1, 2]]</code>",
-       "ok": false
-      },
-      {
-       "h": "<code dir=\"ltr\">[[2, 9], [2, 1], [8, 3]]</code>",
-       "ok": false
-      },
-      {
-       "h": "<code dir=\"ltr\">[[1, 2], [2, 9], [3, 8]]</code>",
-       "ok": false
-      },
-      {
-       "h": "<code dir=\"ltr\">[[2, 1], [2, 9], [8, 3]]</code>",
-       "ok": true
-      }
-     ],
-     "why": "Sorted by the first element, and on a tie (2 and 2) by the second."
-    },
-    {
-     "id": "lists40",
-     "q": "What is displayed?",
-     "code": "values = [[3, 4, 1], [20, 6, 2]]\nfor row in values:\n    row.sort()\n    print(row[0], row[-1], end=\" \")",
-     "opts": [
-      {
-       "h": "<code dir=\"ltr\">3 1 20 2</code>",
-       "ok": false
-      },
-      {
-       "h": "<code dir=\"ltr\">1 4 20 2</code>",
-       "ok": false
-      },
-      {
-       "h": "<code dir=\"ltr\">1 2 4 20</code>",
-       "ok": false
-      },
-      {
-       "h": "<code dir=\"ltr\">1 4 2 20</code>",
-       "ok": true
-      }
-     ],
-     "why": "Each row is sorted by itself, then we print its smallest and largest."
-    },
-    {
-     "id": "lists41",
-     "q": "Which type can hold any kinds of objects but cannot be changed after it is created?",
-     "code": "",
-     "opts": [
-      {
-       "h": "list",
-       "ok": false
-      },
-      {
-       "h": "tuple",
-       "ok": true
-      },
-      {
-       "h": "set",
-       "ok": false
-      },
-      {
-       "h": "dictionary",
-       "ok": false
-      }
-     ],
-     "why": "A tuple is the version of a list that cannot change."
-    },
-    {
      "id": "lists42",
      "q": "What happens when this runs?",
      "code": "list = [1, 2]\nprint(list(\"ab\"))",
@@ -2935,30 +2763,6 @@
       }
      ],
      "why": "Adding at the front each time reverses the order."
-    },
-    {
-     "id": "lists45",
-     "q": "What is displayed?",
-     "code": "def f(m):\n    big = m[0][0]\n    for row in m:\n        for e in row:\n            if e < big:\n                big = e\n    return big\nprint(f([[4, 9], [2, 7], [8, 3]]))",
-     "opts": [
-      {
-       "h": "<code dir=\"ltr\">2</code>",
-       "ok": true
-      },
-      {
-       "h": "<code dir=\"ltr\">4</code>",
-       "ok": false
-      },
-      {
-       "h": "<code dir=\"ltr\">3</code>",
-       "ok": false
-      },
-      {
-       "h": "<code dir=\"ltr\">9</code>",
-       "ok": false
-      }
-     ],
-     "why": "Do not trust the name <code dir=\"ltr\">big</code>: the test is <code dir=\"ltr\">e &lt; big</code>, so it returns the smallest."
     }
    ]
   },
@@ -3105,7 +2909,7 @@
      "hot": false,
      "blocks": [
       {
-       "html": "<ul>\n<li><strong>Immutable</strong> (cannot change): int, float, str, bool and tuple. Any \"change\" creates a new object.</li>\n<li><strong>Mutable</strong> (can change): list, dict, set, and most classes you write.</li>\n</ul>\n<div class=\"tw\"><table>\n<thead>\n<tr>\n<th>Comparison</th>\n<th>It asks</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code dir=\"ltr\">a is b</code></td>\n<td>Is it the same object in memory?</td>\n</tr>\n<tr>\n<td><code dir=\"ltr\">a == b</code> without <code dir=\"ltr\">__eq__</code></td>\n<td>The same question as <code dir=\"ltr\">is</code></td>\n</tr>\n<tr>\n<td><code dir=\"ltr\">a == b</code> with <code dir=\"ltr\">__eq__</code></td>\n<td>Whatever you wrote</td>\n</tr>\n</tbody>\n</table></div>\n<p><strong>A frequent question:</strong> you changed the original variable. Does the value inside the object change?</p>\n<ul>\n<li><code dir=\"ltr\">first = \"Peter\"</code> after passing <code dir=\"ltr\">first</code>: <strong>no</strong>, you only moved the variable's arrow.</li>\n<li><code dir=\"ltr\">d.year = 1995</code> after passing <code dir=\"ltr\">d</code>: <strong>yes</strong>, you changed the same object.</li>\n<li><code dir=\"ltr\">d = Date(2000)</code> after passing <code dir=\"ltr\">d</code>: <strong>no</strong>, d now points to another object.</li>\n</ul>\n"
+       "html": "<ul>\n<li><strong>Immutable</strong> (cannot change): int, float, str, bool and tuple. Any \"change\" creates a new object.</li>\n<li><strong>Mutable</strong> (can change): list and most classes you write.</li>\n</ul>\n<div class=\"tw\"><table>\n<thead>\n<tr>\n<th>Comparison</th>\n<th>It asks</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code dir=\"ltr\">a is b</code></td>\n<td>Is it the same object in memory?</td>\n</tr>\n<tr>\n<td><code dir=\"ltr\">a == b</code> without <code dir=\"ltr\">__eq__</code></td>\n<td>The same question as <code dir=\"ltr\">is</code></td>\n</tr>\n<tr>\n<td><code dir=\"ltr\">a == b</code> with <code dir=\"ltr\">__eq__</code></td>\n<td>Whatever you wrote</td>\n</tr>\n</tbody>\n</table></div>\n<p><strong>A frequent question:</strong> you changed the original variable. Does the value inside the object change?</p>\n<ul>\n<li><code dir=\"ltr\">first = \"Peter\"</code> after passing <code dir=\"ltr\">first</code>: <strong>no</strong>, you only moved the variable's arrow.</li>\n<li><code dir=\"ltr\">d.year = 1995</code> after passing <code dir=\"ltr\">d</code>: <strong>yes</strong>, you changed the same object.</li>\n<li><code dir=\"ltr\">d = Date(2000)</code> after passing <code dir=\"ltr\">d</code>: <strong>no</strong>, d now points to another object.</li>\n</ul>\n"
       },
       {
        "code": "class Date:\n    def __init__(self, year):\n        self.year = year\nclass Person:\n    def __init__(self, name, birth):\n        self.name = name\n        self.birth = birth\n\nname, d = \"John\", Date(1990)\np = Person(name, d)\nname = \"Peter\"         # a new arrow\nd.year = 1995          # changes the same object\nd = Date(2000)         # a new arrow\nprint(p.name, p.birth.year)",
@@ -3185,10 +2989,10 @@
      "hot": false,
      "blocks": [
       {
-       "html": "<h3>What kind of variable is this?</h3>\n<div class=\"tw\"><table>\n<thead>\n<tr>\n<th>Where it is written</th>\n<th>Kind</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Directly under <code dir=\"ltr\">class</code></td>\n<td>Class variable, shared</td>\n</tr>\n<tr>\n<td><code dir=\"ltr\">self.temp</code></td>\n<td>Instance variable</td>\n</tr>\n<tr>\n<td>In the method's parentheses</td>\n<td>Parameter / argument</td>\n</tr>\n<tr>\n<td><code dir=\"ltr\">z = 5</code> inside a method without self</td>\n<td>Local variable</td>\n</tr>\n</tbody>\n</table></div>\n<h3>Code that looks right and is wrong</h3>\n<div class=\"tw\"><table>\n<thead>\n<tr>\n<th>Code</th>\n<th>Result</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code dir=\"ltr\">def A:</code> instead of <code dir=\"ltr\">class A:</code></td>\n<td>SyntaxError</td>\n</tr>\n<tr>\n<td><code dir=\"ltr\">a.getX()</code> when no such method exists</td>\n<td>AttributeError, even if <code dir=\"ltr\">self.x</code> exists</td>\n</tr>\n<tr>\n<td><code dir=\"ltr\">def compute(factor): self.temp = ...</code> then <code dir=\"ltr\">a.compute(3)</code></td>\n<td>TypeError, because the object went into factor</td>\n</tr>\n<tr>\n<td><code dir=\"ltr\">getArea()</code> from another method without <code dir=\"ltr\">self.</code></td>\n<td>NameError</td>\n</tr>\n<tr>\n<td><code dir=\"ltr\">self.name()</code> when <code dir=\"ltr\">name</code> is a string field</td>\n<td>TypeError, a field cannot be called</td>\n</tr>\n<tr>\n<td><code dir=\"ltr\">c.radius = 10</code> from outside, public field</td>\n<td>Works, and the area changes</td>\n</tr>\n<tr>\n<td><code dir=\"ltr\">Circle.getArea()</code> without an object</td>\n<td>TypeError, self is missing</td>\n</tr>\n</tbody>\n</table></div>\n<h3>Small details</h3>\n<ul>\n<li><code dir=\"ltr\">self</code> is only a convention, and any other name works.</li>\n<li>An object with no variable (anonymous): <code dir=\"ltr\">print(Circle(10).getArea())</code>. Every <code dir=\"ltr\">Circle(10)</code> you write is a <strong>new</strong> object.</li>\n<li><code dir=\"ltr\">print(obj)</code> uses <code dir=\"ltr\">__str__</code>, but <code dir=\"ltr\">print([obj])</code> inside a list uses <strong><code dir=\"ltr\">__repr__</code></strong>, so you see an address if you did not write it.</li>\n<li>You can add a field from outside: <code dir=\"ltr\">a.color = &quot;red&quot;</code>. It belongs to that object only.</li>\n<li><code dir=\"ltr\">__a = 1</code> inside <code dir=\"ltr\">__init__</code> without self is a local variable that disappears, <strong>not</strong> a private field.</li>\n<li>A method that returns <code dir=\"ltr\">self</code> allows chaining: <code dir=\"ltr\">a.add(1).add(2)</code>.</li>\n<li><code dir=\"ltr\">obj1 == obj2</code> without <code dir=\"ltr\">__eq__</code> is False even when the values match.</li>\n</ul>\n<h3>More operators</h3>\n<p><code dir=\"ltr\">/</code> is <code dir=\"ltr\">__truediv__</code>, <code dir=\"ltr\">%</code> is <code dir=\"ltr\">__mod__</code>, <code dir=\"ltr\">!=</code> is <code dir=\"ltr\">__ne__</code>, <code dir=\"ltr\">&lt;=</code> is <code dir=\"ltr\">__le__</code>, <code dir=\"ltr\">&gt;=</code> is <code dir=\"ltr\">__ge__</code>.</p>\n"
+       "html": "<h3>What kind of variable is this?</h3>\n<div class=\"tw\"><table>\n<thead>\n<tr>\n<th>Where it is written</th>\n<th>Kind</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Directly under <code dir=\"ltr\">class</code></td>\n<td>Class variable, shared</td>\n</tr>\n<tr>\n<td><code dir=\"ltr\">self.temp</code></td>\n<td>Instance variable</td>\n</tr>\n<tr>\n<td>In the method's parentheses</td>\n<td>Parameter / argument</td>\n</tr>\n<tr>\n<td><code dir=\"ltr\">z = 5</code> inside a method without self</td>\n<td>Local variable</td>\n</tr>\n</tbody>\n</table></div>\n<h3>Code that looks right and is wrong</h3>\n<div class=\"tw\"><table>\n<thead>\n<tr>\n<th>Code</th>\n<th>Result</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code dir=\"ltr\">def A:</code> instead of <code dir=\"ltr\">class A:</code></td>\n<td>SyntaxError</td>\n</tr>\n<tr>\n<td><code dir=\"ltr\">a.getX()</code> when no such method exists</td>\n<td>AttributeError, even if <code dir=\"ltr\">self.x</code> exists</td>\n</tr>\n<tr>\n<td><code dir=\"ltr\">def compute(factor): self.temp = ...</code> then <code dir=\"ltr\">a.compute(3)</code></td>\n<td>TypeError, because the object went into factor</td>\n</tr>\n<tr>\n<td><code dir=\"ltr\">getArea()</code> from another method without <code dir=\"ltr\">self.</code></td>\n<td>NameError</td>\n</tr>\n<tr>\n<td><code dir=\"ltr\">self.name()</code> when <code dir=\"ltr\">name</code> is a string field</td>\n<td>TypeError, a field cannot be called</td>\n</tr>\n<tr>\n<td><code dir=\"ltr\">c.radius = 10</code> from outside, public field</td>\n<td>Works, and the area changes</td>\n</tr>\n<tr>\n<td><code dir=\"ltr\">Circle.getArea()</code> without an object</td>\n<td>TypeError, self is missing</td>\n</tr>\n</tbody>\n</table></div>\n<h3>Small details</h3>\n<ul>\n<li><code dir=\"ltr\">self</code> is only a convention, and any other name works.</li>\n<li>An object with no variable (anonymous): <code dir=\"ltr\">print(Circle(10).getArea())</code>. Every <code dir=\"ltr\">Circle(10)</code> you write is a <strong>new</strong> object.</li>\n<li>You can add a field from outside: <code dir=\"ltr\">a.color = &quot;red&quot;</code>. It belongs to that object only.</li>\n<li><code dir=\"ltr\">__a = 1</code> inside <code dir=\"ltr\">__init__</code> without self is a local variable that disappears, <strong>not</strong> a private field.</li>\n<li>A method that returns <code dir=\"ltr\">self</code> allows chaining: <code dir=\"ltr\">a.add(1).add(2)</code>.</li>\n<li><code dir=\"ltr\">obj1 == obj2</code> without <code dir=\"ltr\">__eq__</code> is False even when the values match.</li>\n</ul>\n<h3>More operators</h3>\n<p><code dir=\"ltr\">/</code> is <code dir=\"ltr\">__truediv__</code>, <code dir=\"ltr\">%</code> is <code dir=\"ltr\">__mod__</code>, <code dir=\"ltr\">!=</code> is <code dir=\"ltr\">__ne__</code>, <code dir=\"ltr\">&lt;=</code> is <code dir=\"ltr\">__le__</code>, <code dir=\"ltr\">&gt;=</code> is <code dir=\"ltr\">__ge__</code>.</p>\n"
       },
       {
-       "code": "class Sensor:\n    address = 255                       # class variable\n    def __init__(self):\n        self.temp = 0                   # instance variable\n        __hidden = 1                    # local, not a field\n    def compute(factor):                # self is missing\n        return factor\n    def add(self, k):\n        self.temp += k\n        return self\n    def broken(self):\n        return add(self, 1)             # should be self.add(1)\n    def __repr__(self):\n        return f\"Sensor({self.temp})\"\n\ns = Sensor()\nprint(s.add(1).add(2).temp, s.__dict__)\nprint(s, [s, Sensor()])\nfor label, action in [(\"compute\", lambda: s.compute(3)), (\"broken\", lambda: s.broken()),\n                      (\"getTemp\", lambda: s.getTemp()), (\"temp()\", lambda: s.temp()),\n                      (\"no object\", lambda: Sensor.add(5))]:\n    try:\n        action()\n    except Exception as ex:\n        print(f\"{label:10} {type(ex).__name__}: {ex}\")\ns.color = \"red\"\nprint(s.color, hasattr(Sensor(), \"color\"), Sensor() == Sensor())",
+       "code": "class Sensor:\n    address = 255                       # class variable\n    def __init__(self):\n        self.temp = 0                   # instance variable\n        __hidden = 1                    # local, not a field\n    def compute(factor):                # self is missing\n        return factor\n    def add(self, k):\n        self.temp += k\n        return self\n    def broken(self):\n        return add(self, 1)             # should be self.add(1)\n\ns = Sensor()\nprint(s.add(1).add(2).temp, s.__dict__)\nfor label, action in [(\"compute\", lambda: s.compute(3)), (\"broken\", lambda: s.broken()),\n                      (\"getTemp\", lambda: s.getTemp()), (\"temp()\", lambda: s.temp()),\n                      (\"no object\", lambda: Sensor.add(5))]:\n    try:\n        action()\n    except Exception as ex:\n        print(f\"{label:10} {type(ex).__name__}: {ex}\")\ns.color = \"red\"\nprint(s.color, Sensor() == Sensor())",
        "stdin": ""
       }
      ],
@@ -4086,30 +3890,6 @@
       }
      ],
      "why": "Without <code dir=\"ltr\">__eq__</code> the comparison is about the object itself. c and a are the same object."
-    },
-    {
-     "id": "oop38",
-     "q": "What is displayed?",
-     "code": "class P:\n    def __str__(self):\n        return \"S\"\n    def __repr__(self):\n        return \"R\"\np = P()\nprint(p, [p])",
-     "opts": [
-      {
-       "h": "<code dir=\"ltr\">S [S]</code>",
-       "ok": false
-      },
-      {
-       "h": "<code dir=\"ltr\">S [R]</code>",
-       "ok": true
-      },
-      {
-       "h": "<code dir=\"ltr\">R [S]</code>",
-       "ok": false
-      },
-      {
-       "h": "<code dir=\"ltr\">R [R]</code>",
-       "ok": false
-      }
-     ],
-     "why": "Inside lists, Python uses <code dir=\"ltr\">__repr__</code>."
     }
    ]
   },
@@ -4333,20 +4113,6 @@
       }
      ],
      "id": "inh-16"
-    },
-    {
-     "title": "Multiple inheritance in detail (MRO)",
-     "hot": false,
-     "blocks": [
-      {
-       "html": "<p>With <code dir=\"ltr\">class C(A, B)</code>, Python looks in C, then <strong>A</strong> (first from the left), then B, then object. This order is called the <strong>MRO</strong>, and you can see it with <code dir=\"ltr\">C.__mro__</code>.</p>\n<h3>The trap: who gets initialized?</h3>\n<p>If C does not write <code dir=\"ltr\">__init__</code>, only <strong>A's</strong> <code dir=\"ltr\">__init__</code> runs. B's fields are not created unless you call it yourself: <code dir=\"ltr\">B.__init__(self, ...)</code>.</p>\n<h3>The diamond shape</h3>\n<p>A on top, B and C under it, and D under both: <code dir=\"ltr\">class D(B, C)</code>. The order is D, B, C, then A. So C comes <strong>before</strong> the grandparent A.</p>\n<p>Inheritance is <strong>transitive</strong>: if B inherits from A and C inherits from B, then C inherits everything in A.</p>\n"
-      },
-      {
-       "code": "class A:\n    def __init__(self):\n        self.a = 1\n    def who(self):\n        return \"A\"\nclass B:\n    def __init__(self):\n        self.b = 2\n    def who(self):\n        return \"B\"\n\nclass C(A, B):\n    pass\nclass D(A, B):\n    def __init__(self):\n        A.__init__(self)\n        B.__init__(self)\n\nprint(C().who(), C().__dict__, D().__dict__)\n\nclass Top:\n    def who(self): return \"Top\"\nclass Left(Top): pass\nclass Right(Top):\n    def who(self): return \"Right\"\nclass Bottom(Left, Right): pass\nprint(Bottom().who(), [k.__name__ for k in Bottom.__mro__])",
-       "stdin": ""
-      }
-     ],
-     "id": "inh-mro"
     },
     {
      "title": "Association in code: Student, Course and Faculty",
@@ -4827,30 +4593,6 @@
      "why": "An object belongs to its own class and to everything <strong>above</strong> it, not below."
     },
     {
-     "id": "inh20",
-     "q": "What is displayed?",
-     "code": "class A:\n    def m(self):\n        return \"A\"\nclass B:\n    def m(self):\n        return \"B\"\nclass C(B, A):\n    pass\nprint(C().m())",
-     "opts": [
-      {
-       "h": "<code dir=\"ltr\">A</code>",
-       "ok": false
-      },
-      {
-       "h": "<code dir=\"ltr\">B</code>",
-       "ok": true
-      },
-      {
-       "h": "<code dir=\"ltr\">BA</code>",
-       "ok": false
-      },
-      {
-       "h": "An error",
-       "ok": false
-      }
-     ],
-     "why": "Multiple inheritance: the first one from the left."
-    },
-    {
      "id": "inh21",
      "q": "<code>class B(A)</code> and <code>class C(A)</code>. This is called ______ inheritance.",
      "code": "",
@@ -5041,54 +4783,6 @@
       }
      ],
      "why": "A \"write every line\" question. Careful: b.i = 3 - 5."
-    },
-    {
-     "id": "inh29",
-     "q": "What is displayed?",
-     "code": "class A:\n    def __init__(self):\n        self.x = 1\nclass B:\n    def __init__(self):\n        self.y = 2\nclass C(A, B):\n    pass\nc = C()\nprint(hasattr(c, \"x\"), hasattr(c, \"y\"))",
-     "opts": [
-      {
-       "h": "<code dir=\"ltr\">True False</code>",
-       "ok": true
-      },
-      {
-       "h": "<code dir=\"ltr\">True True</code>",
-       "ok": false
-      },
-      {
-       "h": "<code dir=\"ltr\">False True</code>",
-       "ok": false
-      },
-      {
-       "h": "<code dir=\"ltr\">False False</code>",
-       "ok": false
-      }
-     ],
-     "why": "Only the <code dir=\"ltr\">__init__</code> of the first parent from the left runs."
-    },
-    {
-     "id": "inh30",
-     "q": "What is displayed?",
-     "code": "class A:\n    def m(self): return \"A\"\nclass B(A): pass\nclass C(A):\n    def m(self): return \"C\"\nclass D(B, C): pass\nprint(D().m())",
-     "opts": [
-      {
-       "h": "<code dir=\"ltr\">C</code>",
-       "ok": true
-      },
-      {
-       "h": "<code dir=\"ltr\">An error</code>",
-       "ok": false
-      },
-      {
-       "h": "<code dir=\"ltr\">A</code>",
-       "ok": false
-      },
-      {
-       "h": "<code dir=\"ltr\">B</code>",
-       "ok": false
-      }
-     ],
-     "why": "The order is D, B, C, A. C comes before the grandparent A."
     },
     {
      "id": "inh31",
@@ -6618,32 +6312,6 @@
    "solution": "def even_squares(text):\n    return [int(x) ** 2 for x in text.split(\",\") if int(x) % 2 == 0]"
   },
   {
-   "id": "L7",
-   "ch": "lists",
-   "title": "Grade table (rows and columns)",
-   "task": "<p><code dir=\"ltr\">grades</code> has one row per student and one column per test. Example: <code dir=\"ltr\">[[90, 80], [70, 60]]</code>.</p>\n<ul>\n<li><code dir=\"ltr\">row_averages(grades)</code>: a list with each student's average.</li>\n<li><code dir=\"ltr\">column_max(grades)</code>: a list with the highest grade in each test.</li>\n<li><code dir=\"ltr\">flatten(grades)</code>: all grades in one list, in the same order.</li>\n</ul>\n",
-   "starter": "def row_averages(grades):\n    pass\n\n\ndef column_max(grades):\n    pass\n\n\ndef flatten(grades):\n    pass",
-   "tests": [
-    [
-     "row_averages([[90, 80], [70, 60]])",
-     "[85.0, 65.0]"
-    ],
-    [
-     "column_max([[90, 80, 5], [70, 95, 6]])",
-     "[90, 95, 6]"
-    ],
-    [
-     "column_max([[-3], [-8]])",
-     "[-3]"
-    ],
-    [
-     "flatten([[1, 2], [3], [4, 5]])",
-     "[1, 2, 3, 4, 5]"
-    ]
-   ],
-   "solution": "def row_averages(grades):\n    result = []\n    for row in grades:\n        result.append(sum(row) / len(row))\n    return result\n\n\ndef column_max(grades):\n    result = []\n    for c in range(len(grades[0])):\n        best = grades[0][c]\n        for r in range(len(grades)):\n            if grades[r][c] > best:\n                best = grades[r][c]\n        result.append(best)\n    return result\n\n\ndef flatten(grades):\n    return [x for row in grades for x in row]"
-  },
-  {
    "id": "O1",
    "ch": "oop",
    "title": "From UML to code",
@@ -7724,26 +7392,26 @@
   {
    "id": "final24",
    "q": "What is displayed?",
-   "code": "a = [[1, 2], [3]]\nb = a[:]\nb.append(4)\nprint(len(a), len(b))",
+   "code": "a = [1, 2, 3]\nb = a[:]\nb.append(4)\nprint(len(a), len(b))",
    "opts": [
     {
-     "h": "<code dir=\"ltr\">2 3</code>",
+     "h": "<code dir=\"ltr\">3 4</code>",
      "ok": true
+    },
+    {
+     "h": "<code dir=\"ltr\">4 4</code>",
+     "ok": false
     },
     {
      "h": "<code dir=\"ltr\">3 3</code>",
      "ok": false
     },
     {
-     "h": "<code dir=\"ltr\">2 2</code>",
-     "ok": false
-    },
-    {
-     "h": "<code dir=\"ltr\">3 2</code>",
+     "h": "<code dir=\"ltr\">4 3</code>",
      "ok": false
     }
    ],
-   "why": "<code dir=\"ltr\">[:]</code> makes an independent copy, so the append affects only b."
+   "why": "<code dir=\"ltr\">a[:]</code> makes a new list, so append changes only b."
   },
   {
    "id": "final25",
@@ -8139,7 +7807,7 @@
    "stdin": ""
   },
   {
-   "html": "<h3>Tricks that are easy to forget</h3>\n<div class=\"tw\"><table>\n<thead>\n<tr>\n<th>Question</th>\n<th>Answer</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code dir=\"ltr\">4.5 // 2</code>, <code dir=\"ltr\">2 ** 3.0</code></td>\n<td><code dir=\"ltr\">2.0</code>, <code dir=\"ltr\">8.0</code> (one float side is enough)</td>\n</tr>\n<tr>\n<td><code dir=\"ltr\">randint(0, 5)</code>, <code dir=\"ltr\">randrange(0, 5)</code></td>\n<td>The first can reach 5, the second cannot</td>\n</tr>\n<tr>\n<td><code dir=\"ltr\">if x = 3:</code></td>\n<td>SyntaxError, and no line runs</td>\n</tr>\n<tr>\n<td><code dir=\"ltr\">m[i][1]</code>, <code dir=\"ltr\">m[1][i]</code></td>\n<td>A column, a row</td>\n</tr>\n<tr>\n<td>A variable named <code dir=\"ltr\">list</code>, then <code dir=\"ltr\">list(&quot;ab&quot;)</code></td>\n<td>TypeError</td>\n</tr>\n<tr>\n<td>A method without <code dir=\"ltr\">self</code></td>\n<td>TypeError when called</td>\n</tr>\n<tr>\n<td><code dir=\"ltr\">print([obj])</code></td>\n<td>Uses <code dir=\"ltr\">__repr__</code>, not <code dir=\"ltr\">__str__</code></td>\n</tr>\n<tr>\n<td><code dir=\"ltr\">class C(A, B)</code> with no <code dir=\"ltr\">__init__</code></td>\n<td>Only A is initialized</td>\n</tr>\n<tr>\n<td>A parent object calling a method only the child has</td>\n<td>AttributeError</td>\n</tr>\n<tr>\n<td><code dir=\"ltr\">write(&quot;1&quot;)</code> then <code dir=\"ltr\">write(&quot;2&quot;)</code></td>\n<td>Read as <code dir=\"ltr\">12</code></td>\n</tr>\n<tr>\n<td>The argument's value goes to the parameter</td>\n<td>Pass by value</td>\n</tr>\n</tbody>\n</table></div>\n"
+   "html": "<h3>Tricks that are easy to forget</h3>\n<div class=\"tw\"><table>\n<thead>\n<tr>\n<th>Question</th>\n<th>Answer</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code dir=\"ltr\">4.5 // 2</code>, <code dir=\"ltr\">2 ** 3.0</code></td>\n<td><code dir=\"ltr\">2.0</code>, <code dir=\"ltr\">8.0</code> (one float side is enough)</td>\n</tr>\n<tr>\n<td><code dir=\"ltr\">randint(0, 5)</code>, <code dir=\"ltr\">randrange(0, 5)</code></td>\n<td>The first can reach 5, the second cannot</td>\n</tr>\n<tr>\n<td><code dir=\"ltr\">if x = 3:</code></td>\n<td>SyntaxError, and no line runs</td>\n</tr>\n<tr>\n<td>A variable named <code dir=\"ltr\">list</code>, then <code dir=\"ltr\">list(&quot;ab&quot;)</code></td>\n<td>TypeError</td>\n</tr>\n<tr>\n<td>A method without <code dir=\"ltr\">self</code></td>\n<td>TypeError when called</td>\n</tr>\n<tr>\n<td>A parent object calling a method only the child has</td>\n<td>AttributeError</td>\n</tr>\n<tr>\n<td><code dir=\"ltr\">write(&quot;1&quot;)</code> then <code dir=\"ltr\">write(&quot;2&quot;)</code></td>\n<td>Read as <code dir=\"ltr\">12</code></td>\n</tr>\n<tr>\n<td>The argument's value goes to the parameter</td>\n<td>Pass by value</td>\n</tr>\n</tbody>\n</table></div>\n"
   }
  ]
 }

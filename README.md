@@ -11,9 +11,9 @@ It covers Python and object-oriented programming as taught in EE202. Everything 
 
 ## Features
 
-- **96 lessons:** midterm review, Lists, Classes, Inheritance, and Files and Exceptions. You can edit and run every example.
-- **251 questions:** each has an explanation. 40 of them form a mock final with a 90-minute timer.
-- **29 coding exercises:** your code is tested automatically. Five of them make up a practical exam.
+- **93 lessons:** midterm review, Lists, Classes, Inheritance, and Files and Exceptions. You can edit and run every example.
+- **240 questions:** each has an explanation. 40 of them form a mock final with a 90-minute timer.
+- **28 coding exercises:** your code is tested automatically. Five of them make up a practical exam.
 - **Step-by-step view:** watch each variable change as the code runs.
 - **Two languages:** switch between English and Arabic at any time without losing progress.
 - **Saved progress:** answers, code and mistakes stay on your computer.
